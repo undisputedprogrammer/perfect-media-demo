@@ -4,11 +4,11 @@ A local, responsive landing page in **HTML + compiled Tailwind CSS + vanilla Jav
 
 ## Brand refinement
 
-### Current hero: Anything but ordinary
+### Hero entrance
 
-The opening has been redesigned as a full-width dark editorial poster, replacing the original text/image split. Giant centered typography, two independently floating transparent product cutouts, a circular project CTA, and a dark-to-light header transition create a different visual structure from the supplied competitor reference. The intro, trailing cursor, and all catalog/quote interactions remain in place. The hero adapts its composition for phones; 320px and 390px layouts, the quote CTA, motion pause, and the header theme transition were verified in-browser.
+A red sheet sweeps across the dark poster as the headline rises and the white cup and bag enter from opposite sides. The navigation and quote link are available immediately. The live artwork uses `assets/hero-cup-white.webp` and `assets/hero-bag-white.webp`.
 
-Current hero assets are `assets/hero-cup.webp` and `assets/hero-bag.webp`, with original transparent PNGs alongside them. Both were created using the built-in image-generation tool, editing `assets/hero-brand-red.png`. Final prompts:
+The original branded cutouts were created from `assets/hero-brand-red.png` with these prompts.
 
 > Precise product extraction edit. Isolate ONLY the red paper takeaway coffee cup with black lid from the bottom left of this reference. Preserve its exact Perfect Media calligraphic logo and typography, vivid red #ED1C24 paper texture, and three-quarter camera angle. Remove every other product and background entirely. One beautiful floating cup, centered with generous transparent margins, complete object including lid and base fully visible, roughly upright with a gentle 10 degree tilt. High end sharp studio product photography, soft edge lighting appropriate for a near-black website. Genuine transparent alpha background. No floor, no cast floor shadow, no text outside the object. Square output.
 
@@ -16,12 +16,12 @@ Current hero assets are `assets/hero-cup.webp` and `assets/hero-bag.webp`, with 
 
 ### Logo, palette, and motion system
 
-The header, footer, and introduction use the same bilingual vector logo in `assets/perfect-media.svg`, sized proportionally. The favicon uses its emblem. Primary brand colors sampled from that image are **#ED1C24** (red) and **#7B7C7F** (grey), paired with porcelain and charcoal. Inter Tight and Instrument Serif replace the original display typography; DM Sans remains the reading face. All fonts are self-hosted with their licenses.
+The header and footer use the same bilingual vector logo in `assets/perfect-media.svg`, sized proportionally. The favicon uses its emblem. Primary brand colors sampled from that image are **#ED1C24** (red) and **#7B7C7F** (grey), paired with porcelain and charcoal. Inter Tight and Instrument Serif replace the original display typography; DM Sans remains the reading face. All fonts are self-hosted with their licenses.
 
 `premium.css` and `premium.js` implement the refined typography and interactions:
 
-- Asset-aware branded introduction, skip/Escape controls, curtain exit, and a hard timeout. Reduced-motion visitors bypass it; without JavaScript the overlay is never shown.
-- Staggered heading reveals, service-image transitions, magnetic buttons, and subtle hero tilt and floating motion.
+- A single hero entrance and a shared-image transition between the Food Box portfolio card and its project dialog. Both respect reduced motion.
+- Staggered heading reveals, service-image transitions, magnetic buttons, and subtle pointer-driven hero tilt.
 - A double-ring cursor with three easing trail points and contextual product/project labels. It activates only for a fine mouse pointer, disappears for keyboard/touch use and native dialogs, and stops when motion is paused. Its animation loop sleeps once movement settles.
 - Red-and-white packaging concept retained at `assets/hero-brand-red.webp`, with its full-resolution source at `assets/hero-brand-red.png`; this image is the reference for the current transparent cutouts.
 
@@ -29,7 +29,7 @@ The revised hero was created with the built-in image-generation tool, using the 
 
 > Edit the first image: retain the beautiful premium paper bag, two cups, gift box and business card floating still life, same three-quarter product photography composition. The SECOND image is the official Perfect Media Qatar brand logo reference: use that red-and-grey calligraphic emblem and PERFECT MEDIA English wordmark on the bag, cups and gift box instead of ALL the old lowercase perfect branding and asterisks. Crucial palette change: ALL orange materials and handles must become true vivid brand red #ED1C24, all beige/cream products become cool porcelain white #F6F5F3, and background becomes seamless cool very light grey #F3F3F3. Keep dark charcoal cup lid and charcoal business card. No orange, no ochre, no beige tones. High end luxury editorial product photography with crisp soft studio side lighting, subtle paper grain and embossing, beautiful natural contact shadows. Professional restrained branding at realistic size, actual logo reference reproduced accurately, not another invented logo. Clean 3:2 landscape framing, no added text outside products, no website/UI. Keep every product comfortably within frame.
 
-Verified in-browser: intro auto-completion and skip, 320px and 390px layouts without horizontal overflow, desktop layout, pause-motion fallback, product configuration, quote review, and project filtering. No console errors were observed. The hero is a visual concept, not an actual product photograph.
+Verified in-browser: 320px and 390px layouts without horizontal overflow, desktop layout, pause-motion fallback, product configuration, quote review, and project filtering. No console errors were observed. The hero is a visual concept, not an actual product photograph.
 
 ## Preview
 

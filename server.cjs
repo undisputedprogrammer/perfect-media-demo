@@ -9,6 +9,6 @@ http.createServer((req, res) => {
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { res.writeHead(400).end(); return; }
   const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
   const relative = path.relative(root, file);
-  if (relative.startsWith('..') || path.isAbsolute(relative) || /(^|[\\/])\./.test(relative) || !['index.html', 'styles.css', 'app.js', 'premium.css', 'premium.js'].includes(relative) && !relative.startsWith('assets' + path.sep)) { res.writeHead(403).end('Forbidden'); return; }
+  if (relative.startsWith('..') || path.isAbsolute(relative) || /(^|[\\/])\./.test(relative) || !['index.html', 'styles.css', 'app.js', 'premium.css', 'premium.js', 'print-motion.css', 'print-motion.js'].includes(relative) && !relative.startsWith('assets' + path.sep)) { res.writeHead(403).end('Forbidden'); return; }
   fs.readFile(file, (err, content) => { if (err) { res.writeHead(404).end('Not found'); return; } res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); res.end(content); });
 }).listen(port, '127.0.0.1', () => console.log(`Perfect Media preview: http://127.0.0.1:${port}`));

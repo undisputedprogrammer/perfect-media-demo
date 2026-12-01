@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" fill="none">
+  <defs>
+    <pattern id="fine" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <circle cx="4" cy="4" r="1" fill="white"/>
+    </pattern>
+    <pattern id="medium" href="#fine"><circle cx="4" cy="4" r="1.8" fill="white"/></pattern>
+    <pattern id="bold" href="#fine"><circle cx="4" cy="4" r="2.8" fill="white"/></pattern>
+    <path id="ribbons" d="M-240 85C220 96 377 417 117 564S-114 706 -23 841 M1069 -171C966 35 1081 202 1273 225S1532 340 1558 517"/>
+  </defs>
+  <use href="#ribbons" stroke="url(#fine)" stroke-width="188"/>
+  <use href="#ribbons" stroke="url(#medium)" stroke-width="125" transform="translate(0 6)"/>
+  <use href="#ribbons" stroke="url(#bold)" stroke-width="47" transform="translate(0 18)"/>
+</svg>

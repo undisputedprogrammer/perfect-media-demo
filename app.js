@@ -42,7 +42,7 @@ const iconPaths = {
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.shield}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 
-function setupCarousel(track, onNavigate = () => {}) {
+function setupCarousel(track, onNavigate = () => {}, onAdvance = () => {}) {
   const previous = track.parentElement.querySelector('[data-carousel-prev]');
   const next = track.parentElement.querySelector('[data-carousel-next]');
   const end = () => Math.max(0, track.scrollWidth - track.clientWidth);
@@ -62,6 +62,7 @@ function setupCarousel(track, onNavigate = () => {}) {
     const target = direction > 0
       ? positions.find(position => position > current + 2)
       : positions.findLast(position => position < current - 2);
+    if (target !== undefined) onAdvance(direction, target);
     scrollTo(target ?? (direction > 0 ? end() : 0));
   }
 
@@ -104,7 +105,7 @@ serviceList.addEventListener('click', event => {
 });
 
 const servicePlay = document.querySelector('#services-play');
-const serviceCarousel = setupCarousel(serviceList, stopServiceRotation);
+const serviceCarousel = setupCarousel(serviceList, stopServiceRotation, (direction, target) => window.printMotion?.feedService(direction, target));
 let serviceAutoplay = true;
 let serviceVisible = false;
 let rotationTimer;
@@ -173,21 +174,56 @@ renderProducts();
 const dialog = document.querySelector('#detail-dialog');
 const dialogContent = document.querySelector('#dialog-content');
 let dialogOpener = null;
-function showDialog(html) {
-  dialogOpener = document.activeElement;
+function showDialog(html, opener = document.activeElement) {
+  dialogOpener = opener;
   dialogContent.innerHTML = html;
   dialog.showModal();
   document.body.style.overflow = 'hidden';
 }
+let foodBoxTransition;
+function transitionFoodBox(update) {
+  foodBoxTransition?.skipTransition();
+  if (motionPaused || reducedMotion.matches || !document.startViewTransition) {
+    update();
+    return;
+  }
+  document.documentElement.classList.add('food-box-motion');
+  const transition = document.startViewTransition(update);
+  // Escape can start the return trip before the opening snapshot is ready.
+  transition.ready.catch(error => {
+    if (error.name !== 'AbortError') console.warn('Food Box transition unavailable', error);
+  });
+  foodBoxTransition = transition;
+  transition.finished.finally(() => {
+    if (foodBoxTransition === transition) {
+      document.documentElement.classList.remove('food-box-motion');
+      foodBoxTransition = null;
+    }
+  });
+}
 function closeDialog() { dialog.close(); }
-document.querySelector('.dialog-close').addEventListener('click', closeDialog);
-dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeDialog(); } });
-dialog.addEventListener('close', () => { document.body.style.overflow = ''; dialogOpener?.focus({ preventScroll: true }); });
+function dismissDialog() {
+  if (dialog.querySelector('.food-box-detail')) transitionFoodBox(closeDialog);
+  else closeDialog();
+}
+document.querySelector('.dialog-close').addEventListener('click', dismissDialog);
+dialog.addEventListener('cancel', event => {
+  if (!dialog.querySelector('.food-box-detail')) return;
+  event.preventDefault();
+  dismissDialog();
+});
+dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dismissDialog(); } });
+dialog.addEventListener('close', () => {
+  if (dialog.open) return;
+  document.body.style.overflow = '';
+  if (document.activeElement === document.body) dialogOpener?.focus({ preventScroll: true });
+});
 productTrack.addEventListener('click', event => {
   const button = event.target.closest('[data-product]');
   if (!button) return;
   const product = products[Number(button.dataset.product)];
   showDialog(`<div class="dialog-product"><img src="assets/${product.image}.webp" alt="${product.name}"><form class="dialog-copy" id="product-config"><p class="eyebrow">MAKE IT YOURS</p><h2 id="dialog-title">${product.name}</h2><p>${product.description}</p><label for="product-option">Size / finish<select id="product-option">${product.options.map(o => `<option>${o}</option>`).join('')}</select></label><label for="product-quantity">Quantity<input id="product-quantity" type="number" min="1" max="10000000" value="100" required></label><button type="submit" class="button button-dark">Request a quote <span>↗</span></button></form></div>`);
+  if (product.image === 'boxes') window.printMotion?.mountCarton(dialogContent);
   document.querySelector('#product-config').addEventListener('submit', e => {
     e.preventDefault();
     const form = document.querySelector('#quote-form');
@@ -206,10 +242,10 @@ const projectGrid = document.querySelector('#project-grid');
 const moreProjects = document.querySelector('#more-projects');
 const projectFilters = document.querySelector('#project-filters');
 projectFilters.innerHTML = ['All', 'Packaging', 'Paper Products', 'Signage', 'Branding', 'Vehicle Branding', 'Printing'].map((category, i) => `<button class="filter ${i === 0 ? 'active' : ''}" aria-pressed="${i === 0}" data-category="${category}">${category}</button>`).join('');
-function renderProjects() {
+function renderProjects(animate = false) {
   const matches = projects.map((p, i) => ({ ...p, index: i })).filter(p => projectFilter === 'All' || p.category === projectFilter);
   const visible = showAllProjects ? matches : matches.slice(0, 6);
-  projectGrid.innerHTML = visible.map(project => `<article class="project-card">
+  projectGrid.innerHTML = visible.map(project => `<article class="project-card${project.image === 'food-box' ? ' food-box-card' : ''}">
     <button data-project="${project.index}" aria-label="View ${project.name} project">
       <div class="project-image">
         <img src="assets/${project.image}.webp" alt="" width="640" height="640" loading="lazy">
@@ -219,29 +255,37 @@ function renderProjects() {
       </div>
     </button>
   </article>`).join('');
+  if (animate) window.printMotion?.assembleProjects(projectGrid);
   moreProjects.hidden = matches.length <= 6;
   moreProjects.innerHTML = `${showAllProjects ? 'Show selected projects' : 'Explore all projects'} <span aria-hidden="true">${showAllProjects ? '↑' : '↗'}</span>`;
 }
 projectFilters.addEventListener('click', event => {
   const button = event.target.closest('[data-category]');
   if (!button) return;
+  if (projectFilter === button.dataset.category) return;
   projectFilter = button.dataset.category;
   showAllProjects = false;
   setFilter(projectFilters, button);
-  renderProjects();
+  renderProjects(true);
 });
-moreProjects.addEventListener('click', () => { showAllProjects = !showAllProjects; renderProjects(); if (!showAllProjects) document.querySelector('#projects').scrollIntoView({ behavior: motionPaused ? 'instant' : 'smooth' }); });
+moreProjects.addEventListener('click', () => { showAllProjects = !showAllProjects; renderProjects(true); if (!showAllProjects) document.querySelector('#projects').scrollIntoView({ behavior: motionPaused ? 'instant' : 'smooth' }); });
 projectGrid.addEventListener('click', event => {
   const button = event.target.closest('[data-project]');
   if (!button) return;
   const project = projects[Number(button.dataset.project)];
-  showDialog(`<div class="dialog-project"><img src="assets/${project.image}.webp" alt="${project.name}"><div class="dialog-copy"><p class="eyebrow">${project.category.toUpperCase()} / PROJECT SHOWCASE</p><h2 id="dialog-title">${project.name}</h2><p>Have something similar in mind? Tell us about your brand, materials and requirements, and we’ll help bring your project to life.</p><button class="button button-dark" id="project-enquiry">Create something like this <span>↗</span></button></div></div>`);
-  document.querySelector('#project-enquiry').addEventListener('click', () => {
-    document.querySelector('#quote-form').elements.requirements.value = `I'm interested in a project similar to ${project.name}.`;
-    closeDialog();
-    document.querySelector('#quote').scrollIntoView({ behavior: motionPaused ? 'instant' : 'smooth' });
-    document.querySelector('#quote-form').elements.name.focus({ preventScroll: true });
-  });
+  const isFoodBox = project.image === 'food-box';
+  function openProject() {
+    showDialog(`<div class="dialog-project${isFoodBox ? ' food-box-detail' : ''}"><img src="assets/${project.image}.webp" alt="${project.name}"><div class="dialog-copy"><p class="eyebrow">${project.category.toUpperCase()} / PROJECT SHOWCASE</p><h2 id="dialog-title">${project.name}</h2><p>Have something similar in mind? Tell us about your brand, materials and requirements, and we’ll help bring your project to life.</p><button class="button button-dark" id="project-enquiry">Create something like this <span>↗</span></button></div></div>`, button);
+    if (isFoodBox || project.image === 'cards') window.printMotion?.mountInspection(dialogContent, isFoodBox);
+    document.querySelector('#project-enquiry').addEventListener('click', () => {
+      document.querySelector('#quote-form').elements.requirements.value = `I'm interested in a project similar to ${project.name}.`;
+      closeDialog();
+      document.querySelector('#quote').scrollIntoView({ behavior: motionPaused ? 'instant' : 'smooth' });
+      document.querySelector('#quote-form').elements.name.focus({ preventScroll: true });
+    });
+  }
+  if (isFoodBox) transitionFoodBox(openProject);
+  else openProject();
 });
 renderProjects();
 
@@ -270,7 +314,7 @@ quoteForm.addEventListener('submit', event => {
   const data = new FormData(quoteForm);
   const fields = [['name', 'Name'], ['company', 'Company'], ['phone', 'Phone'], ['email', 'Email'], ['product', 'Product / service'], ['quantity', 'Quantity'], ['size', 'Size / finish'], ['date', 'Required date'], ['reference', 'Reference'], ['requirements', 'Additional requirements']];
   const message = 'Hello Perfect Media! I’d like a quote.\n\n' + fields.filter(([key]) => String(data.get(key) || '').trim()).map(([key, label]) => `${label}: ${String(data.get(key)).trim()}`).join('\n');
-  showDialog('<div class="quote-review"><p class="eyebrow">ONE LAST LOOK</p><h2 id="dialog-title">Your idea is ready to go.</h2><p>Review your details below. Continue to WhatsApp to send this request to Perfect Media. Nothing has been sent yet.</p><pre id="quote-message" tabindex="0" aria-label="Quote details"></pre><a id="send-whatsapp" class="button button-dark" target="_blank" rel="noopener noreferrer">Continue to WhatsApp <span>↗</span></a><p class="form-note">Attach any design files in your WhatsApp conversation.</p></div>');
+  showDialog('<div class="quote-review"><p class="eyebrow">ONE LAST LOOK</p><h2 id="dialog-title">Your idea is ready to go.</h2><p>Review your details below. Continue to WhatsApp to send this request to Perfect Media. Nothing has been sent yet.</p><div class="quote-proof"><pre id="quote-message" tabindex="0" aria-label="Quote details"></pre></div><a id="send-whatsapp" class="button button-dark" target="_blank" rel="noopener noreferrer">Continue to WhatsApp <span>↗</span></a><p class="form-note">Attach any design files in your WhatsApp conversation.</p></div>');
   document.querySelector('#quote-message').textContent = message;
   document.querySelector('#send-whatsapp').href = `https://wa.me/97477317416?text=${encodeURIComponent(message)}`;
   const artwork = artworkInput.files[0];
@@ -310,6 +354,7 @@ let motionPaused = reducedMotion.matches;
 const motionButton = document.querySelector('#motion-toggle');
 function setMotion(paused) {
   motionPaused = paused;
+  if (paused) foodBoxTransition?.skipTransition();
   document.documentElement.classList.toggle('motion-paused', paused);
   motionButton.textContent = paused ? 'Resume animations' : 'Pause animations';
   window.dispatchEvent(new CustomEvent('motionchange', { detail: { paused } }));
@@ -324,20 +369,6 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: .09 });
 reveals.forEach(el => revealObserver.observe(el));
 document.documentElement.classList.add('js-ready');
-
-const countObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    const el = entry.target;
-    countObserver.unobserve(el);
-    if (motionPaused) return;
-    const target = Number(el.dataset.count);
-    const start = performance.now();
-    function tick(now) { const progress = Math.min((now - start) / 1300, 1); el.textContent = Math.round(target * (1 - (1 - progress) ** 3)); if (progress < 1 && !motionPaused) requestAnimationFrame(tick); else el.textContent = target; }
-    requestAnimationFrame(tick);
-  });
-}, { threshold: .8 });
-document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
 
 const heroArt = document.querySelector('#hero-art');
 heroArt.addEventListener('pointermove', event => {
