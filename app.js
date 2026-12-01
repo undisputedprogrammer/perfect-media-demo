@@ -2,12 +2,11 @@
 
 // Content and portfolio imagery are retained from the supplied reference.
 const services = [
-  { name: 'Brand Design', image: 'identity', caption: 'IDEAS, MEET IDENTITY.', description: 'Creating a visual identity for your company that communicates its values, personality, and purpose — logos, color schemes, typography, and overall visual style.', tags: ['Paper Box & Cups', '3D Sign & Regular Signage', 'Vehicle Branding', 'Rubber Stamp & Other'] },
-  { name: 'Paper Products', image: 'cups', caption: 'A BETTER KIND OF EVERYDAY.', description: 'Eco-friendly, high-quality paper cups, bags, and boxes manufactured sustainably in Qatar for businesses of all sizes.', tags: ['Paper Cups', 'Paper Bags', 'Paper Boxes', 'Food Packaging'] },
-  { name: 'Signage Solutions', image: 'signage', caption: 'IMPOSSIBLE TO WALK PAST.', description: 'Eye-catching 3D and regular signage for indoor and outdoor advertising that makes your brand impossible to miss.', tags: ['3D Signs', 'Regular Signage', 'Outdoor Signs', 'LED Signs'] },
-  { name: 'Vehicle Branding', image: 'vehicle', caption: 'TAKE YOUR BRAND PLACES.', description: 'Professional car wrapping and fleet branding that turns your vehicles into moving advertisements across Qatar.', tags: ['Car Wrapping', 'Fleet Branding', 'Window Graphics', 'Partial Wraps'] },
-  { name: 'Printing Services', image: 'cards', caption: 'EVERY DETAIL. EVERY IMPRESSION.', description: 'Complete printing solutions from premium business cards to large-format banners, delivered with exceptional quality.', tags: ['Business Cards', 'Brochures & Flyers', 'Banners & Posters', 'Stickers & Labels'] },
-  { name: 'Digital Marketing', image: 'digital', caption: 'YOUR NEXT CHAPTER, ONLINE.', description: 'Strategic digital marketing to grow your brand online and reach your target audience effectively across all channels.', tags: ['Digital Strategy', 'Online Branding', 'Growth Marketing', 'Social Media'] },
+  { name: 'Brand Design', image: 'identity', description: 'Logos, typography and visual identities.' },
+  { name: 'Paper Products', image: 'cups', description: 'Custom paper cups, bags and boxes.' },
+  { name: 'Signage Solutions', image: 'signage', description: 'Indoor, outdoor and illuminated signs.' },
+  { name: 'Vehicle Branding', image: 'vehicle', description: 'Vehicle wraps, fleet branding and window graphics.' },
+  { name: 'Printing Services', image: 'cards', description: 'Business cards, brochures and large-format print.' },
 ];
 const products = [
   { name: 'Custom Paper Cups', image: 'cups', category: 'paper', description: 'Eco-friendly custom-printed paper cups for hot and cold beverages, perfect for cafés and events.', options: ['4oz', '8oz', '12oz', '16oz'] },
@@ -43,40 +42,119 @@ const iconPaths = {
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.shield}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 
-const serviceList = document.querySelector('#service-list');
-serviceList.innerHTML = services.map((s, i) => `<article class="service-item"><h3><button class="service-trigger" id="service-trigger-${i}" aria-expanded="${i === 0}" aria-controls="service-body-${i}" data-service="${i}"><span class="service-num">0${i + 1}</span><span class="service-name">${s.name}</span><span class="service-arrow" aria-hidden="true">↗</span></button></h3><div class="service-body" id="service-body-${i}" role="region" aria-labelledby="service-trigger-${i}" ${i ? 'hidden' : ''}><p>${s.description}</p><div class="service-tags">${s.tags.map(t => `<span>${t}</span>`).join('')}</div><a href="#quote" data-service-quote="${i}">Let’s create something together ↗</a></div></article>`).join('');
-serviceList.addEventListener('click', event => {
-  const trigger = event.target.closest('[data-service]');
-  if (trigger) {
-    const index = Number(trigger.dataset.service);
-    const wasOpen = trigger.getAttribute('aria-expanded') === 'true';
-    serviceList.querySelectorAll('[data-service]').forEach(button => {
-      const open = button === trigger && !wasOpen;
-      button.setAttribute('aria-expanded', String(open));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
-    });
-    if (!wasOpen) {
-      const image = document.querySelector('#service-image');
-      image.src = `assets/${services[index].image}.webp`;
-      image.alt = services[index].name;
-      document.querySelector('#service-caption').textContent = services[index].caption;
-    }
+function setupCarousel(track, onNavigate = () => {}) {
+  const previous = track.parentElement.querySelector('[data-carousel-prev]');
+  const next = track.parentElement.querySelector('[data-carousel-next]');
+  const end = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const scrollTo = left => track.scrollTo({ left, behavior: motionPaused ? 'instant' : 'smooth' });
+
+  function updateControls() {
+    previous.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
+    next.setAttribute('aria-disabled', String(track.scrollLeft >= end() - 2));
   }
-  const quoteLink = event.target.closest('[data-service-quote]');
-  if (quoteLink) document.querySelector('#quote-product').value = services[Number(quoteLink.dataset.serviceQuote)].name;
+
+  function advance(direction) {
+    const current = track.scrollLeft;
+    const first = track.firstElementChild;
+    if (!first) return;
+    const limit = end();
+    const positions = [...track.children].map(card => Math.min(limit, card.offsetLeft - first.offsetLeft));
+    const target = direction > 0
+      ? positions.find(position => position > current + 2)
+      : positions.findLast(position => position < current - 2);
+    scrollTo(target ?? (direction > 0 ? end() : 0));
+  }
+
+  previous.addEventListener('click', () => {
+    if (previous.getAttribute('aria-disabled') === 'true') return;
+    onNavigate();
+    advance(-1);
+  });
+  next.addEventListener('click', () => {
+    if (next.getAttribute('aria-disabled') === 'true') return;
+    onNavigate();
+    advance(1);
+  });
+  track.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    onNavigate();
+    track.focus({ preventScroll: true });
+    if (event.key === 'Home' || event.key === 'End') scrollTo(event.key === 'Home' ? 0 : end());
+    else advance(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  track.addEventListener('scroll', updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(track);
+  updateControls();
+  return { advance, updateControls };
+}
+
+const serviceList = document.querySelector('#service-list');
+serviceList.innerHTML = services.map((service, index) => `
+  <article class="service-tile">
+    <a href="#quote" data-service="${index}" aria-label="Request a quote for ${service.name}">
+      <div class="service-tile-image"><img src="assets/${service.image}.webp" alt="" width="640" height="640" loading="lazy"></div>
+      <div class="service-tile-copy"><h3>${service.name}</h3><p>${service.description}</p></div>
+      <span class="service-tile-arrow" aria-hidden="true">↗</span>
+    </a>
+  </article>`).join('');
+serviceList.addEventListener('click', event => {
+  const link = event.target.closest('[data-service]');
+  if (link) document.querySelector('#quote-product').value = services[Number(link.dataset.service)].name;
 });
 
-const productTrack = document.querySelector('#product-track');
-const prevProducts = document.querySelector('#products-prev');
-const nextProducts = document.querySelector('#products-next');
-function updateProductArrows() {
-  prevProducts.disabled = productTrack.scrollLeft <= 2;
-  nextProducts.disabled = productTrack.scrollLeft + productTrack.clientWidth >= productTrack.scrollWidth - 3;
+const servicePlay = document.querySelector('#services-play');
+const serviceCarousel = setupCarousel(serviceList, stopServiceRotation);
+let serviceAutoplay = true;
+let serviceVisible = false;
+let rotationTimer;
+let serviceDirection = 1;
+
+function scheduleServiceRotation() {
+  clearTimeout(rotationTimer);
+  const playing = serviceAutoplay && !motionPaused;
+  servicePlay.setAttribute('aria-label', playing ? 'Pause service scrolling' : 'Play service scrolling');
+  servicePlay.textContent = playing ? 'Ⅱ' : '▷';
+  servicePlay.disabled = motionPaused;
+  if (!playing || !serviceVisible || document.hidden || serviceList.matches(':hover') || serviceList.contains(document.activeElement)) return;
+  rotationTimer = setTimeout(() => {
+    const end = serviceList.scrollWidth - serviceList.clientWidth;
+    if (serviceList.scrollLeft < 3) serviceDirection = 1;
+    else if (serviceList.scrollLeft >= end - 3) serviceDirection = -1;
+    serviceCarousel.advance(serviceDirection);
+    scheduleServiceRotation();
+  }, 3600);
 }
+
+function stopServiceRotation() {
+  serviceAutoplay = false;
+  scheduleServiceRotation();
+}
+
+servicePlay.addEventListener('click', () => {
+  serviceAutoplay = !serviceAutoplay;
+  scheduleServiceRotation();
+});
+serviceList.addEventListener('focusin', stopServiceRotation);
+serviceList.addEventListener('pointerdown', stopServiceRotation);
+serviceList.addEventListener('wheel', event => {
+  if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) stopServiceRotation();
+}, { passive: true });
+serviceList.addEventListener('pointerenter', scheduleServiceRotation);
+serviceList.addEventListener('pointerleave', scheduleServiceRotation);
+document.addEventListener('visibilitychange', scheduleServiceRotation);
+window.addEventListener('motionchange', scheduleServiceRotation);
+new IntersectionObserver(([entry]) => {
+  serviceVisible = entry.isIntersecting;
+  scheduleServiceRotation();
+}, { threshold: .55 }).observe(serviceList);
+
+const productTrack = document.querySelector('#product-track');
+const productCarousel = setupCarousel(productTrack);
 function renderProducts(filter = 'all') {
-  productTrack.innerHTML = products.map((p, i) => ({ ...p, index: i })).filter(p => filter === 'all' || p.category === filter).map(p => `<article class="product-card"><button data-product="${p.index}" aria-label="Customize ${p.name}"><div class="product-image"><img src="assets/${p.image}.webp" alt="${p.name}" width="640" height="550" loading="lazy"><span class="product-badge">${p.options.length} CUSTOM OPTIONS</span><span class="product-open" aria-hidden="true">↗</span></div><div class="product-text"><h3>${p.name}</h3><p>${p.description}</p><div class="product-options">${p.options.map(o => `<span>${o}</span>`).join('')}</div></div></button></article>`).join('');
+  productTrack.innerHTML = products.map((p, i) => ({ ...p, index: i })).filter(p => filter === 'all' || p.category === filter).map(p => `<article class="product-card"><button data-product="${p.index}" aria-label="Customize ${p.name}"><div class="product-image"><img src="assets/${p.image}.webp" alt="${p.name}" width="640" height="550" loading="lazy"><span class="product-open" aria-hidden="true">↗</span></div><div class="product-text"><h3>${p.name}</h3><p>${p.description}</p><div class="product-options">${p.options.map(o => `<span>${o}</span>`).join('')}</div></div></button></article>`).join('');
   productTrack.scrollLeft = 0;
-  requestAnimationFrame(updateProductArrows);
+  productCarousel.updateControls();
 }
 function setFilter(container, clicked) {
   container.querySelectorAll('.filter').forEach(b => {
@@ -90,10 +168,6 @@ document.querySelector('#product-filters').addEventListener('click', e => {
   setFilter(e.currentTarget, button);
   renderProducts(button.dataset.filter);
 });
-productTrack.addEventListener('scroll', updateProductArrows, { passive: true });
-new ResizeObserver(updateProductArrows).observe(productTrack);
-prevProducts.addEventListener('click', () => productTrack.scrollBy({ left: -productTrack.clientWidth * .85, behavior: motionPaused ? 'instant' : 'smooth' }));
-nextProducts.addEventListener('click', () => productTrack.scrollBy({ left: productTrack.clientWidth * .85, behavior: motionPaused ? 'instant' : 'smooth' }));
 renderProducts();
 
 const dialog = document.querySelector('#detail-dialog');
@@ -135,7 +209,16 @@ projectFilters.innerHTML = ['All', 'Packaging', 'Paper Products', 'Signage', 'Br
 function renderProjects() {
   const matches = projects.map((p, i) => ({ ...p, index: i })).filter(p => projectFilter === 'All' || p.category === projectFilter);
   const visible = showAllProjects ? matches : matches.slice(0, 6);
-  projectGrid.innerHTML = visible.map(p => `<article class="project-card"><button data-project="${p.index}" aria-label="View ${p.name} project"><div class="project-image"><img src="assets/${p.image}.webp" alt="${p.name}" width="640" height="640" loading="lazy"><div class="project-open"><span>VIEW PROJECT ↗</span></div></div><div class="project-info"><div><h3>${p.name}</h3><p>${p.category.toUpperCase()}</p></div><span aria-hidden="true">↗</span></div></button></article>`).join('');
+  projectGrid.innerHTML = visible.map(project => `<article class="project-card">
+    <button data-project="${project.index}" aria-label="View ${project.name} project">
+      <div class="project-image">
+        <img src="assets/${project.image}.webp" alt="" width="640" height="640" loading="lazy">
+        <span class="project-category">${project.category}</span>
+        <span class="project-action" aria-hidden="true">↗</span>
+        <div class="project-info"><h3>${project.name}</h3><span aria-hidden="true">View project</span></div>
+      </div>
+    </button>
+  </article>`).join('');
   moreProjects.hidden = matches.length <= 6;
   moreProjects.innerHTML = `${showAllProjects ? 'Show selected projects' : 'Explore all projects'} <span aria-hidden="true">${showAllProjects ? '↑' : '↗'}</span>`;
 }
@@ -174,6 +257,11 @@ document.querySelector('#benefits').innerHTML = benefits.map(([i, title, descrip
 const quoteProduct = document.querySelector('#quote-product');
 [...products.map(p => p.name), ...services.map(s => s.name), 'Other / Custom project'].forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = name; quoteProduct.append(option); });
 const quoteForm = document.querySelector('#quote-form');
+const artworkField = document.querySelector('#quote-artwork');
+const artworkInput = artworkField.querySelector('input');
+if (navigator.canShare?.({ files: [new File([], 'artwork.png', { type: 'image/png' })] })) {
+  artworkField.hidden = false;
+}
 const localDate = new Date();
 quoteForm.elements.date.min = `${localDate.getFullYear()}-${String(localDate.getMonth() + 1).padStart(2, '0')}-${String(localDate.getDate()).padStart(2, '0')}`;
 quoteForm.addEventListener('submit', event => {
@@ -182,9 +270,25 @@ quoteForm.addEventListener('submit', event => {
   const data = new FormData(quoteForm);
   const fields = [['name', 'Name'], ['company', 'Company'], ['phone', 'Phone'], ['email', 'Email'], ['product', 'Product / service'], ['quantity', 'Quantity'], ['size', 'Size / finish'], ['date', 'Required date'], ['reference', 'Reference'], ['requirements', 'Additional requirements']];
   const message = 'Hello Perfect Media! I’d like a quote.\n\n' + fields.filter(([key]) => String(data.get(key) || '').trim()).map(([key, label]) => `${label}: ${String(data.get(key)).trim()}`).join('\n');
-  showDialog('<div class="quote-review"><p class="eyebrow">ONE LAST LOOK</p><h2 id="dialog-title">Your idea is ready to go.</h2><p>Review your details below. Continue to WhatsApp to send this request to Perfect Media. Nothing has been sent yet.</p><pre id="quote-message"></pre><a id="send-whatsapp" class="button button-dark" target="_blank" rel="noopener noreferrer">Continue to WhatsApp <span>↗</span></a><p class="form-note">Attach any design files in your WhatsApp conversation.</p></div>');
+  showDialog('<div class="quote-review"><p class="eyebrow">ONE LAST LOOK</p><h2 id="dialog-title">Your idea is ready to go.</h2><p>Review your details below. Continue to WhatsApp to send this request to Perfect Media. Nothing has been sent yet.</p><pre id="quote-message" tabindex="0" aria-label="Quote details"></pre><a id="send-whatsapp" class="button button-dark" target="_blank" rel="noopener noreferrer">Continue to WhatsApp <span>↗</span></a><p class="form-note">Attach any design files in your WhatsApp conversation.</p></div>');
   document.querySelector('#quote-message').textContent = message;
   document.querySelector('#send-whatsapp').href = `https://wa.me/97477317416?text=${encodeURIComponent(message)}`;
+  const artwork = artworkInput.files[0];
+  const shareData = artwork && { files: [artwork], text: message };
+  if (!shareData || !navigator.canShare?.(shareData)) return;
+  const note = dialogContent.querySelector('.form-note');
+  const share = document.createElement('button');
+  share.className = 'button button-outline mt-3';
+  share.textContent = 'Share with artwork';
+  note.textContent = 'Choose WhatsApp in your device’s share menu to include your artwork.';
+  note.before(share);
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== 'AbortError') note.textContent = 'You can attach your artwork after opening WhatsApp.';
+    }
+  });
 });
 
 const menuToggle = document.querySelector('#menu-toggle');
@@ -207,10 +311,7 @@ const motionButton = document.querySelector('#motion-toggle');
 function setMotion(paused) {
   motionPaused = paused;
   document.documentElement.classList.toggle('motion-paused', paused);
-  motionButton.setAttribute('aria-pressed', String(paused));
-  motionButton.setAttribute('aria-label', paused ? 'Resume animations' : 'Pause animations');
-  motionButton.title = paused ? 'Resume animations' : 'Pause animations';
-  motionButton.innerHTML = `<span aria-hidden="true">${paused ? '▷' : 'Ⅱ'}</span>`;
+  motionButton.textContent = paused ? 'Resume animations' : 'Pause animations';
   window.dispatchEvent(new CustomEvent('motionchange', { detail: { paused } }));
 }
 motionButton.addEventListener('click', () => setMotion(!motionPaused));
@@ -252,8 +353,6 @@ const navSections = navLinks.map(a => document.querySelector(a.getAttribute('hre
 let scrollTicking = false;
 function updateScroll() {
   const scrollTop = window.scrollY;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  document.querySelector('.scroll-progress').style.transform = `scaleX(${maxScroll > 0 ? scrollTop / maxScroll : 0})`;
   document.querySelector('#header').classList.toggle('scrolled', scrollTop > 20);
   document.querySelector('#header').classList.toggle('on-dark', document.querySelector('#home').getBoundingClientRect().bottom > 110);
   let active = navSections[0];

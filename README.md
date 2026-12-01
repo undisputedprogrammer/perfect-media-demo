@@ -16,7 +16,7 @@ Current hero assets are `assets/hero-cup.webp` and `assets/hero-bag.webp`, with 
 
 ### Logo, palette, and motion system
 
-The supplied logo is preserved unchanged at `assets/perfect-media-logo.png`; CSS framing removes its transparent margins for the header, footer, and introduction. Primary brand colors sampled from that image are **#ED1C24** (red) and **#7B7C7F** (grey), paired with porcelain and charcoal. Inter Tight and Instrument Serif replace the original display typography; DM Sans remains the reading face. All fonts are self-hosted with their licenses.
+The header, footer, and introduction use the same bilingual vector logo in `assets/perfect-media.svg`, sized proportionally. The favicon uses its emblem. Primary brand colors sampled from that image are **#ED1C24** (red) and **#7B7C7F** (grey), paired with porcelain and charcoal. Inter Tight and Instrument Serif replace the original display typography; DM Sans remains the reading face. All fonts are self-hosted with their licenses.
 
 `premium.css` and `premium.js` implement the refined typography and interactions:
 

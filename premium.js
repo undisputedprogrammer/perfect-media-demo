@@ -83,14 +83,6 @@
     [...grid.children].forEach((el, index) => el.style.setProperty('--reveal-delay', `${(index % 3) * 90}ms`));
   });
 
-  // Restart the service image transition only when the actual image changes.
-  const serviceImage = document.querySelector('#service-image');
-  new MutationObserver(() => {
-    if (paused()) return;
-    serviceImage.getAnimations().forEach(animation => animation.cancel());
-    serviceImage.animate([{ opacity: .2, transform: 'scale(1.035)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
-  }).observe(serviceImage, { attributes: true, attributeFilter: ['src'] });
-
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const cursor = document.querySelector('#custom-cursor');
   const label = cursor.querySelector('.cursor-label');
@@ -178,7 +170,6 @@
     if (!paused()) return;
     hideCursor();
     finishIntro(true);
-    serviceImage.getAnimations().forEach(animation => animation.finish());
   }
   reduced.addEventListener('change', onMotionChange);
   window.addEventListener('motionchange', onMotionChange);
