@@ -78,23 +78,50 @@ html { scroll-padding-top: 94px; }
   letter-spacing: -.028em;
   text-wrap: balance;
 }
-.hero-objects { position: absolute; inset: 0; }
+.hero-objects { position: absolute; inset: 0; pointer-events: none; }
 .stage-product {
   position: absolute;
   display: block;
   width: clamp(180px, 25vw, 490px);
+  aspect-ratio: 1;
   transform: translateY(-50%);
-  border-radius: 20%;
+  border-radius: 14%;
+  pointer-events: auto;
 }
-.stage-product img {
+.stage-float, .stage-visual { position: absolute; inset: 0; display: block; }
+.stage-visual img {
   width: 100%;
-  height: auto;
-  filter: drop-shadow(4px 20px 18px #0008);
-  transition: scale .24s var(--ease-out);
+  height: 100%;
+  object-fit: contain;
+  transform: rotate(var(--pose, 0deg)) scale(var(--size, 1));
+  filter: drop-shadow(3px 18px 16px #0008);
 }
-.stage-product:hover img { scale: 1.025; }
-.stage-cup { left: max(-.75vw, -12px); top: 62%; }
-.stage-bag { right: min(1.2vw, 24px); top: 52%; }
+.stage-left { left: clamp(10px, 1vw, 20px); top: 61%; }
+.stage-right { right: clamp(10px, 1.2vw, 24px); top: 52%; }
+[data-product-art='burgundy-bag'] { --pose: -12deg; --size: .86; }
+[data-product-art='hero-bag'] { --pose: 9deg; --size: .98; }
+[data-product-art='hero-cup'] { --pose: -6deg; }
+[data-product-art='printed-cup'] { --pose: 15deg; --size: .92; }
+[data-product-art='closed-mailer'] { --pose: -10deg; --size: .85; }
+[data-product-art='open-mailer'] { --pose: 11deg; --size: .97; }
+[data-product-art='food-carton'] { --pose: -11deg; --size: .85; }
+[data-product-art='takeaway-bowl'] { --pose: 12deg; --size: .97; }
+[data-product-art='blade-sign'] { --pose: -9deg; --size: .88; }
+[data-product-art='channel-letter'] { --pose: 10deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-left .stage-float { animation: drift-left 4.8s ease-in-out -.6s infinite; }
+  .stage-right .stage-float { animation: drift-right 5.7s ease-in-out -2.2s infinite; }
+  .hero-objects:not([data-playing]) .stage-float { animation-play-state: paused; }
+}
+@keyframes drift-left {
+  0%, 100% { transform: translate(-4px, 6px) rotate(-2deg); }
+  49% { transform: translate(5px, -11px) rotate(2deg); }
+}
+@keyframes drift-right {
+  0%, 100% { transform: translate(4px, -9px) rotate(2.5deg); }
+  53% { transform: translate(-5px, 10px) rotate(-2deg); }
+}
 .hero-controls {
   position: absolute;
   bottom: clamp(24px, 5.1vh, 58px);
@@ -384,8 +411,8 @@ html { scroll-padding-top: 94px; }
   .hero-category { width: min(100%, 550px); font-size: clamp(30px, 6.4vw, 43px); min-height: 2.15em; }
   .hero-objects { position: relative; order: 1; flex: 1 0 auto; width: min(100%, 490px); min-height: clamp(205px, 52vw, 290px); }
   .stage-product { width: min(55%, 270px); top: 51%; }
-  .stage-cup { left: 0; top: 57%; }
-  .stage-bag { right: 0; }
+  .stage-left { left: -1%; top: 57%; }
+  .stage-right { right: -1%; }
   .hero-controls { order: 2; position: relative; bottom: auto; flex: none; margin-top: 16px; }
   .stats-grid { gap: 12px; }
   .stats-grid strong { font-size: clamp(26px, 7.8vw, 38px); }
@@ -408,5 +435,5 @@ html { scroll-padding-top: 94px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
   .hero-pause { display: none; }
-  .stage-product:hover img, .service-tile a:hover { scale: 1; translate: none; }
+  .service-tile a:hover { translate: none; }
 }

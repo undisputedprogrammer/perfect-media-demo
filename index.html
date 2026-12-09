@@ -9,8 +9,8 @@
   <meta name="description" content="Perfect Media Qatar — custom printing, sustainable packaging, signage and complete branding solutions. Explore our products and request a quote.">
   <title>Perfect Media Qatar — Made to leave an impression.</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" as="image" href="assets/hero-cup-white.webp">
-  <link rel="preload" as="image" href="assets/hero-bag-white.webp">
+  <link rel="preload" as="image" href="assets/hero-products/burgundy-bag.webp">
+  <link rel="preload" as="image" href="assets/hero-bag.webp">
   <link rel="preload" as="font" href="assets/inter-tight.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="premium.css">
@@ -32,15 +32,19 @@
   <main id="main">
     <section id="home" class="hero hero-manifesto">
       <div class="manifesto-stage">
-        <div class="hero-objects">
-          <a href="#products" class="stage-product stage-cup" data-hero-category="paper-cup" aria-label="Explore paper cups"><img src="assets/hero-cup-white.webp" width="850" height="850" alt="" fetchpriority="high"></a>
-          <a href="#products" class="stage-product stage-bag" data-hero-category="paper-bags" aria-label="Explore paper bags"><img src="assets/hero-bag-white.webp" width="850" height="850" alt="" fetchpriority="high"></a>
+        <div class="hero-objects" id="hero-objects">
+          <a href="#products" class="stage-product stage-left" data-hero-category="paper-bags" aria-label="Explore custom paper bags">
+            <span class="stage-float"><span class="stage-visual"><img src="assets/hero-products/burgundy-bag.webp" data-product-art="burgundy-bag" width="444" height="444" alt="" fetchpriority="high"></span></span>
+          </a>
+          <a href="#products" class="stage-product stage-right" data-hero-category="paper-bags" aria-label="Explore branded paper bags">
+            <span class="stage-float"><span class="stage-visual"><img src="assets/hero-bag.webp" data-product-art="hero-bag" width="850" height="850" alt="" fetchpriority="high"></span></span>
+          </a>
         </div>
         <h1 class="manifesto-title">We Make Brands<br>Stand Out<span class="sr-only"> with custom printing and packaging</span></h1>
         <p class="hero-category" aria-hidden="true"><span id="hero-category">Paper Bags</span></p>
         <div class="hero-controls">
           <a class="manifesto-explore" href="#projects">Explore our work <span aria-hidden="true">↓</span></a>
-          <button class="hero-pause" id="hero-pause" type="button" aria-label="Pause product highlights" aria-controls="hero-category" hidden>
+          <button class="hero-pause" id="hero-pause" type="button" aria-label="Pause product highlights" aria-controls="hero-category hero-objects" hidden>
             <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>
             <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>
           </button>

@@ -414,29 +414,106 @@ quoteForm.addEventListener('submit', event => {
 });
 
 const heroCategory = document.querySelector('#hero-category');
+const heroObjects = document.querySelector('#hero-objects');
 const heroPause = document.querySelector('#hero-pause');
-const heroTerms = ['Paper Bags', 'Paper Cups', 'Custom Carton Boxes', 'Food Packaging Solutions', 'Creative Signage Solutions'];
+const heroLinks = [...heroObjects.querySelectorAll('[data-hero-category]')];
+const heroVisuals = heroLinks.map(link => link.querySelector('.stage-visual'));
+const heroMotion = [
+  { element: heroCategory, x: 0, y: -4 },
+  { element: heroVisuals[0], x: -12, y: 0 },
+  { element: heroVisuals[1], x: 12, y: 0 },
+];
+const heroCycleMs = 2500;
+const heroExitMs = 110;
+const heroSlides = [
+  ['Paper Bags', 'paper-bags', 'custom paper bags', 'branded paper bags', 'burgundy-bag', 'hero-bag'],
+  ['Paper Cups', 'paper-cup', 'branded paper cups', 'printed paper cups', 'hero-cup', 'printed-cup'],
+  ['Custom Carton Boxes', 'boxes', 'printed carton boxes', 'kraft carton boxes', 'closed-mailer', 'open-mailer'],
+  ['Food Packaging Solutions', 'boxes', 'takeaway food cartons', 'paper takeaway bowls', 'food-carton', 'takeaway-bowl'],
+  ['Creative Signage Solutions', 'signage', 'blade signage', 'channel letter signage', 'blade-sign', 'channel-letter'],
+].map(([title, category, leftLabel, rightLabel, leftArt, rightArt]) => ({
+  title, category, labels: [leftLabel, rightLabel],
+  images: [leftArt, rightArt].map(art => {
+    const original = art === 'hero-bag' || art === 'hero-cup';
+    const image = new Image(original ? 850 : 444, original ? 850 : 444);
+    image.alt = '';
+    image.decoding = 'async';
+    image.dataset.productArt = art;
+    image.src = original ? `assets/${art}.webp` : `assets/hero-products/${art}.webp`;
+    image.decode().catch(() => {});
+    return image;
+  }),
+}));
 let heroIndex = 0;
 let heroVisible = false;
 let heroPaused = false;
+let heroHovered = false;
 let heroTimer;
+let heroAnimations = [];
+
+function animateHero(entering) {
+  return heroMotion.map(({ element, x, y }) => {
+    const direction = entering ? -1 : 1;
+    const rest = { opacity: 1, transform: 'translate(0, 0)' };
+    const shifted = { opacity: 0, transform: `translate(${x * direction}px, ${y * direction}px)` };
+    return element.animate(entering ? [shifted, rest] : [rest, shifted], entering
+      ? { duration: 270, easing: 'cubic-bezier(.23, 1, .32, 1)' }
+      : { duration: heroExitMs, easing: 'cubic-bezier(.42, 0, .58, 1)', fill: 'forwards' });
+  });
+}
+
+async function advanceHero() {
+  const next = (heroIndex + 1) % heroSlides.length;
+  const slide = heroSlides[next];
+  if (slide.images.every(image => image.complete && image.naturalWidth)) {
+    const exit = heroAnimations = animateHero(false);
+    const results = await Promise.allSettled(exit.map(animation => animation.finished));
+    if (results.some(result => result.status === 'rejected')) return;
+    heroIndex = next;
+    heroCategory.textContent = slide.title;
+    heroLinks.forEach((link, index) => {
+      heroVisuals[index].replaceChildren(slide.images[index]);
+      link.dataset.heroCategory = slide.category;
+      link.setAttribute('aria-label', `Explore ${slide.labels[index]}`);
+    });
+    exit.forEach(animation => animation.cancel());
+    heroAnimations = animateHero(true);
+  }
+  scheduleHero();
+}
+
 function scheduleHero() {
   clearTimeout(heroTimer);
   heroPause.hidden = reducedMotion.matches;
   heroPause.setAttribute('aria-label', heroPaused ? 'Resume product highlights' : 'Pause product highlights');
   heroPause.classList.toggle('is-paused', heroPaused);
-  if (heroPaused || reducedMotion.matches || document.hidden || !heroVisible) return;
-  heroTimer = setTimeout(() => {
-    heroIndex = (heroIndex + 1) % heroTerms.length;
-    heroCategory.textContent = heroTerms[heroIndex];
-    heroCategory.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
-    scheduleHero();
-  }, 5500);
+  const playing = !heroPaused && !reducedMotion.matches && !document.hidden &&
+    heroVisible && !heroHovered && !heroObjects.contains(document.activeElement);
+  heroObjects.toggleAttribute('data-playing', playing);
+  if (!playing) {
+    heroAnimations.forEach(animation => animation.cancel());
+    heroAnimations = [];
+    return;
+  }
+  heroTimer = setTimeout(advanceHero, heroCycleMs - heroExitMs);
 }
 heroPause.addEventListener('click', () => {
   heroPaused = !heroPaused;
   scheduleHero();
 });
+heroLinks.forEach(link => {
+  link.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    heroHovered = true;
+    scheduleHero();
+  });
+  link.addEventListener('pointerleave', () => {
+    heroHovered = false;
+    scheduleHero();
+  });
+});
+heroObjects.addEventListener('focusin', scheduleHero);
+heroObjects.addEventListener('focusout', () => queueMicrotask(scheduleHero));
 reducedMotion.addEventListener('change', scheduleHero);
 document.addEventListener('visibilitychange', scheduleHero);
 new IntersectionObserver(([entry]) => {
