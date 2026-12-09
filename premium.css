@@ -99,15 +99,15 @@ html { scroll-padding-top: 94px; }
 .stage-left { left: clamp(10px, 1vw, 20px); top: 61%; }
 .stage-right { right: clamp(10px, 1.2vw, 24px); top: 52%; }
 [data-product-art='burgundy-bag'] { --pose: -12deg; --size: .86; }
-[data-product-art='hero-bag'] { --pose: 9deg; --size: .98; }
-[data-product-art='hero-cup'] { --pose: -6deg; }
+[data-product-art='ribbon-handle-bag'] { --pose: 9deg; --size: .98; }
+[data-product-art='red-paper-cup'] { --pose: -6deg; --size: .94; }
 [data-product-art='printed-cup'] { --pose: 15deg; --size: .92; }
-[data-product-art='closed-mailer'] { --pose: -10deg; --size: .85; }
-[data-product-art='open-mailer'] { --pose: 11deg; --size: .97; }
-[data-product-art='food-carton'] { --pose: -11deg; --size: .85; }
-[data-product-art='takeaway-bowl'] { --pose: 12deg; --size: .97; }
-[data-product-art='blade-sign'] { --pose: -9deg; --size: .88; }
-[data-product-art='channel-letter'] { --pose: 10deg; }
+[data-product-art='ozza-carton'] { --pose: -10deg; --size: .85; }
+[data-product-art='orange-carton'] { --pose: 9deg; --size: .94; }
+[data-product-art='kraft-sandwich-cartons'] { --pose: -8deg; --size: .92; }
+[data-product-art='poke-house-bowl'] { --pose: 10deg; --size: .93; }
+[data-product-art='channel-letter-b'] { --pose: -10deg; --size: .9; }
+[data-product-art='soft-serve-sign'] { --pose: 10deg; }
 
 @media (prefers-reduced-motion: no-preference) {
   .stage-left .stage-float { animation: drift-left 4.8s ease-in-out -.6s infinite; }

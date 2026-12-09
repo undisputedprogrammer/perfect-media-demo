@@ -426,20 +426,19 @@ const heroMotion = [
 const heroCycleMs = 2500;
 const heroExitMs = 110;
 const heroSlides = [
-  ['Paper Bags', 'paper-bags', 'custom paper bags', 'branded paper bags', 'burgundy-bag', 'hero-bag'],
-  ['Paper Cups', 'paper-cup', 'branded paper cups', 'printed paper cups', 'hero-cup', 'printed-cup'],
-  ['Custom Carton Boxes', 'boxes', 'printed carton boxes', 'kraft carton boxes', 'closed-mailer', 'open-mailer'],
-  ['Food Packaging Solutions', 'boxes', 'takeaway food cartons', 'paper takeaway bowls', 'food-carton', 'takeaway-bowl'],
-  ['Creative Signage Solutions', 'signage', 'blade signage', 'channel letter signage', 'blade-sign', 'channel-letter'],
+  ['Paper Bags', 'paper-bags', 'custom paper bags', 'ribbon-handle paper bags', 'burgundy-bag', 'ribbon-handle-bag'],
+  ['Paper Cups', 'paper-cup', 'red takeaway paper cups', 'printed paper cups', 'red-paper-cup', 'printed-cup'],
+  ['Custom Carton Boxes', 'boxes', 'printed pizza cartons', 'presentation cartons', 'ozza-carton', 'orange-carton'],
+  ['Food Packaging Solutions', 'boxes', 'kraft sandwich cartons', 'paper takeaway bowls', 'kraft-sandwich-cartons', 'poke-house-bowl'],
+  ['Creative Signage Solutions', 'signage', 'channel letter signage', 'soft serve neon signage', 'channel-letter-b', 'soft-serve-sign'],
 ].map(([title, category, leftLabel, rightLabel, leftArt, rightArt]) => ({
   title, category, labels: [leftLabel, rightLabel],
   images: [leftArt, rightArt].map(art => {
-    const original = art === 'hero-bag' || art === 'hero-cup';
-    const image = new Image(original ? 850 : 444, original ? 850 : 444);
+    const image = new Image(640, 640);
     image.alt = '';
     image.decoding = 'async';
     image.dataset.productArt = art;
-    image.src = original ? `assets/${art}.webp` : `assets/hero-products/${art}.webp`;
+    image.src = `assets/hero-products/${art}.webp`;
     image.decode().catch(() => {});
     return image;
   }),
