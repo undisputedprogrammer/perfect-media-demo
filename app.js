@@ -242,7 +242,6 @@ function renderProducts(filter) {
 }
 const filterProducts = setupFilters(document.querySelector('#product-filters'), renderProducts);
 filterProducts('all');
-document.querySelectorAll('[data-hero-category]').forEach(link => link.addEventListener('click', () => filterProducts(link.dataset.heroCategory)));
 
 const dialog = document.querySelector('#detail-dialog');
 const dialogContent = document.querySelector('#dialog-content');
@@ -413,113 +412,6 @@ quoteForm.addEventListener('submit', event => {
   dialogContent.querySelector('#send-whatsapp').href = `https://wa.me/97477317416?text=${encodeURIComponent(message)}`;
 });
 
-const heroCategory = document.querySelector('#hero-category');
-const heroObjects = document.querySelector('#hero-objects');
-const heroPause = document.querySelector('#hero-pause');
-const heroLinks = [...heroObjects.querySelectorAll('[data-hero-category]')];
-const heroVisuals = heroLinks.map(link => link.querySelector('.stage-visual'));
-const heroMotion = [
-  { element: heroCategory, x: 0, y: -4 },
-  { element: heroVisuals[0], x: -12, y: 0 },
-  { element: heroVisuals[1], x: 12, y: 0 },
-];
-const heroCycleMs = 2500;
-const heroExitMs = 110;
-const heroSlides = [
-  ['Paper Bags', 'paper-bags', 'custom paper bags', 'ribbon-handle paper bags', 'burgundy-bag', 'ribbon-handle-bag'],
-  ['Paper Cups', 'paper-cup', 'red takeaway paper cups', 'printed paper cups', 'red-paper-cup', 'printed-cup'],
-  ['Custom Carton Boxes', 'boxes', 'printed pizza cartons', 'presentation cartons', 'ozza-carton', 'orange-carton'],
-  ['Food Packaging Solutions', 'boxes', 'kraft sandwich cartons', 'paper takeaway bowls', 'kraft-sandwich-cartons', 'poke-house-bowl'],
-  ['Creative Signage Solutions', 'signage', 'channel letter signage', 'soft serve neon signage', 'channel-letter-b', 'soft-serve-sign'],
-].map(([title, category, leftLabel, rightLabel, leftArt, rightArt]) => ({
-  title, category, labels: [leftLabel, rightLabel],
-  images: [leftArt, rightArt].map(art => {
-    const image = new Image(640, 640);
-    image.alt = '';
-    image.decoding = 'async';
-    image.dataset.productArt = art;
-    image.src = `assets/hero-products/${art}.webp`;
-    image.decode().catch(() => {});
-    return image;
-  }),
-}));
-let heroIndex = 0;
-let heroVisible = false;
-let heroPaused = false;
-let heroHovered = false;
-let heroTimer;
-let heroAnimations = [];
-
-function animateHero(entering) {
-  return heroMotion.map(({ element, x, y }) => {
-    const direction = entering ? -1 : 1;
-    const rest = { opacity: 1, transform: 'translate(0, 0)' };
-    const shifted = { opacity: 0, transform: `translate(${x * direction}px, ${y * direction}px)` };
-    return element.animate(entering ? [shifted, rest] : [rest, shifted], entering
-      ? { duration: 270, easing: 'cubic-bezier(.23, 1, .32, 1)' }
-      : { duration: heroExitMs, easing: 'cubic-bezier(.42, 0, .58, 1)', fill: 'forwards' });
-  });
-}
-
-async function advanceHero() {
-  const next = (heroIndex + 1) % heroSlides.length;
-  const slide = heroSlides[next];
-  if (slide.images.every(image => image.complete && image.naturalWidth)) {
-    const exit = heroAnimations = animateHero(false);
-    const results = await Promise.allSettled(exit.map(animation => animation.finished));
-    if (results.some(result => result.status === 'rejected')) return;
-    heroIndex = next;
-    heroCategory.textContent = slide.title;
-    heroLinks.forEach((link, index) => {
-      heroVisuals[index].replaceChildren(slide.images[index]);
-      link.dataset.heroCategory = slide.category;
-      link.setAttribute('aria-label', `Explore ${slide.labels[index]}`);
-    });
-    exit.forEach(animation => animation.cancel());
-    heroAnimations = animateHero(true);
-  }
-  scheduleHero();
-}
-
-function scheduleHero() {
-  clearTimeout(heroTimer);
-  heroPause.hidden = reducedMotion.matches;
-  heroPause.setAttribute('aria-label', heroPaused ? 'Resume product highlights' : 'Pause product highlights');
-  heroPause.classList.toggle('is-paused', heroPaused);
-  const playing = !heroPaused && !reducedMotion.matches && !document.hidden &&
-    heroVisible && !heroHovered && !heroObjects.contains(document.activeElement);
-  heroObjects.toggleAttribute('data-playing', playing);
-  if (!playing) {
-    heroAnimations.forEach(animation => animation.cancel());
-    heroAnimations = [];
-    return;
-  }
-  heroTimer = setTimeout(advanceHero, heroCycleMs - heroExitMs);
-}
-heroPause.addEventListener('click', () => {
-  heroPaused = !heroPaused;
-  scheduleHero();
-});
-heroLinks.forEach(link => {
-  link.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
-    heroHovered = true;
-    scheduleHero();
-  });
-  link.addEventListener('pointerleave', () => {
-    heroHovered = false;
-    scheduleHero();
-  });
-});
-heroObjects.addEventListener('focusin', scheduleHero);
-heroObjects.addEventListener('focusout', () => queueMicrotask(scheduleHero));
-reducedMotion.addEventListener('change', scheduleHero);
-document.addEventListener('visibilitychange', scheduleHero);
-new IntersectionObserver(([entry]) => {
-  heroVisible = entry.isIntersecting;
-  scheduleHero();
-}).observe(heroCategory);
-
 const menuToggle = document.querySelector('#menu-toggle');
 const mobileMenu = document.querySelector('#mobile-menu');
 function setMenu(open) {
@@ -534,18 +426,46 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && me
 document.addEventListener('click', event => { if (!event.target.closest('#header')) setMenu(false); });
 matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-const navLinks = [...document.querySelectorAll('.desktop-nav a')];
-const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
-let scrollTicking = false;
-function updateScroll() {
-  const scrollTop = window.scrollY;
-  document.querySelector('#header').classList.toggle('scrolled', scrollTop > 20);
-  document.querySelector('#header').classList.toggle('on-dark', document.querySelector('#home').getBoundingClientRect().bottom > 110);
-  let active = navSections[0];
-  navSections.forEach(section => { if (section.getBoundingClientRect().top <= 180 && (!active || section.offsetTop > active.offsetTop)) active = section; });
-  navLinks.forEach(link => { const current = link.hash === `#${active.id}`; link.classList.toggle('active', current); if (current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
-  scrollTicking = false;
+const header = document.querySelector('#header');
+const homeSection = document.querySelector('#home');
+
+let floatingNavObserver;
+function observeFloatingNav() {
+  const barBottom = parseFloat(getComputedStyle(header).getPropertyValue('--floating-nav-bottom'));
+  floatingNavObserver?.disconnect();
+  floatingNavObserver = new IntersectionObserver(([entry]) => {
+    header.toggleAttribute('data-over-hero', entry.boundingClientRect.bottom > barBottom);
+  }, { rootMargin: `-${barBottom}px 0px 0px 0px` });
+  floatingNavObserver.observe(homeSection);
 }
-window.addEventListener('scroll', () => { if (!scrollTicking) { requestAnimationFrame(updateScroll); scrollTicking = true; } }, { passive: true });
-updateScroll();
+
+observeFloatingNav();
+matchMedia('(width < 768px)').addEventListener('change', observeFloatingNav);
+
+const navLinks = [...header.querySelectorAll('nav a')];
+const navSections = [...document.querySelectorAll('main > section[id]')]
+  .filter(section => navLinks.some(link => link.hash === `#${section.id}`));
+const sectionsInView = new Set();
+
+function highlightSection(id) {
+  navLinks.forEach(link => {
+    const current = link.hash === `#${id}`;
+    link.classList.toggle('active', current);
+    if (current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) sectionsInView.add(entry.target);
+    else sectionsInView.delete(entry.target);
+  });
+  const current = navSections.find(section => sectionsInView.has(section));
+  if (current) highlightSection(current.id);
+}, { rootMargin: '-98px 0px 0px 0px' });
+
+navSections.forEach(section => navObserver.observe(section));
+navLinks.forEach(link => link.addEventListener('click', () => highlightSection(link.hash.slice(1))));
+highlightSection(location.hash.slice(1) || 'home');
 document.querySelector('#year').textContent = new Date().getFullYear();

@@ -11,17 +11,44 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" as="image" href="assets/hero-products/burgundy-bag.webp">
   <link rel="preload" as="image" href="assets/hero-products/ribbon-handle-bag.webp">
-  <link rel="preload" as="font" href="assets/inter-tight.woff2" type="font/woff2" crossorigin>
+  <script>
+    if (location.protocol !== 'file:') {
+      const font = document.createElement('link');
+      font.rel = 'preload';
+      font.as = 'font';
+      font.href = 'assets/inter-tight.woff2';
+      font.type = 'font/woff2';
+      font.crossOrigin = 'anonymous';
+      document.head.append(font);
+    }
+  </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="premium.css">
+  <link rel="stylesheet" href="assets/print-hero.css">
+  <script src="assets/vendor/gsap-3.13.0.min.js"></script>
+  <script src="assets/vendor/motion-path-3.13.0.min.js"></script>
+  <script src="assets/vendor/custom-ease-3.13.0.min.js"></script>
+  <script>
+    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const root = document.documentElement;
+      const showHero = () => root.removeAttribute('data-hero-preparing');
+      root.setAttribute('data-hero-preparing', 'boot');
+      setTimeout(() => {
+        if (root.getAttribute('data-hero-preparing') === 'boot') showHero();
+      }, 2800);
+      window.addEventListener('load', () => setTimeout(showHero, 1500), { once: true });
+      setTimeout(showHero, 8000);
+    }
+  </script>
+  <script src="assets/print-hero.js" defer></script>
   <script src="assets/vendor/ui-sdk-choices.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body class="bg-cream text-ink antialiased">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header id="header" class="site-header on-dark">
+  <header id="header" class="site-header" data-over-hero>
     <div class="wrap flex items-center justify-between gap-6">
-      <a href="#home" class="wordmark brand-link" aria-label="Perfect Media Qatar home"><img class="brand-logo" src="assets/perfect-media.svg" width="112" height="59" alt="Perfect Media Qatar"></a>
+      <a href="#home" class="wordmark brand-link" aria-label="Perfect Media Qatar home"><img class="brand-logo brand-logo-color" src="assets/perfect-media.svg" width="112" height="59" alt=""></a>
       <nav class="desktop-nav hidden lg:flex items-center gap-8" aria-label="Main navigation">
         <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#products">Products</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       </nav>
@@ -30,25 +57,72 @@
     <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" inert><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#products">Products</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#quote">Request a quote ↗</a></nav>
   </header>
   <main id="main">
-    <section id="home" class="hero hero-manifesto">
-      <div class="manifesto-stage">
-        <div class="hero-objects" id="hero-objects">
-          <a href="#products" class="stage-product stage-left" data-hero-category="paper-bags" aria-label="Explore custom paper bags">
-            <span class="stage-float"><span class="stage-visual"><img src="assets/hero-products/burgundy-bag.webp" data-product-art="burgundy-bag" width="444" height="444" alt="" fetchpriority="high"></span></span>
-          </a>
-          <a href="#products" class="stage-product stage-right" data-hero-category="paper-bags" aria-label="Explore ribbon-handle paper bags">
-            <span class="stage-float"><span class="stage-visual"><img src="assets/hero-products/ribbon-handle-bag.webp" data-product-art="ribbon-handle-bag" width="640" height="640" alt="" fetchpriority="high"></span></span>
-          </a>
+    <section id="home" class="print-hero" aria-labelledby="print-hero-title">
+      <svg class="print-hero-grid" width="100%" height="100%" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="print-hero-grid-pattern" x="50%" y="50%" width="132" height="132" patternUnits="userSpaceOnUse">
+            <path class="print-hero-grid-minor" d="M26.5 0v132M53.5 0v132M79.5 0v132M106.5 0v132M0 26.5h132M0 53.5h132M0 79.5h132M0 106.5h132"/>
+            <path class="print-hero-grid-major" d="M.5 0v132M0 .5h132"/>
+          </pattern>
+          <pattern id="print-hero-grid-phone" x="50%" y="50%" width="100" height="100" patternUnits="userSpaceOnUse">
+            <path class="print-hero-grid-minor" d="M20.5 0v100M40.5 0v100M60.5 0v100M80.5 0v100M0 20.5h100M0 40.5h100M0 60.5h100M0 80.5h100"/>
+            <path class="print-hero-grid-major" d="M.5 0v100M0 .5h100"/>
+          </pattern>
+        </defs>
+        <rect class="print-hero-grid-desktop" width="100%" height="100%" fill="url(#print-hero-grid-pattern)"/>
+        <rect class="print-hero-grid-mobile" width="100%" height="100%" fill="url(#print-hero-grid-phone)"/>
+      </svg>
+      <div class="print-hero-glow" aria-hidden="true"></div>
+      <div class="print-hero-copy">
+        <h1 id="print-hero-title" class="print-hero-title"><span>We Make Brands</span> <span>Stand Out</span></h1>
+        <div id="print-hero-name" class="print-hero-label" aria-hidden="true">
+          <span class="print-hero-label-surface"></span>
+          <span class="print-hero-name" data-current>Paper Bags</span>
+          <span class="print-hero-name">Paper Cups</span>
+          <span class="print-hero-name">Custom Carton Boxes</span>
+          <span class="print-hero-name">Food Packaging Solutions</span>
+          <span class="print-hero-name">Creative Signage Solutions</span>
         </div>
-        <h1 class="manifesto-title">We Make Brands<br>Stand Out<span class="sr-only"> with custom printing and packaging</span></h1>
-        <p class="hero-category" aria-hidden="true"><span id="hero-category">Paper Bags</span></p>
-        <div class="hero-controls">
-          <a class="manifesto-explore" href="#projects">Explore our work <span aria-hidden="true">↓</span></a>
-          <button class="hero-pause" id="hero-pause" type="button" aria-label="Pause product highlights" aria-controls="hero-category hero-objects" hidden>
-            <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>
-            <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>
+        <p class="print-hero-description">Custom printing, sustainable packaging,<br> signage and complete branding solutions.</p>
+        <div class="print-hero-actions">
+          <a class="print-hero-link" href="#projects">Explore our work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <button class="print-hero-pause" type="button" aria-label="Pause product highlights" aria-controls="print-hero-name print-hero-products" hidden>
+            <svg class="print-hero-icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>
+            <svg class="print-hero-icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>
           </button>
         </div>
+      </div>
+      <div id="print-hero-products" class="print-hero-products" aria-label="Product highlights" role="group">
+        <button class="print-hero-product" type="button" disabled data-product="0" data-side="left" data-slot="C" aria-label="Show Paper Bags, burgundy paper bag" aria-pressed="true">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:94%"><img src="assets/hero-products/burgundy-bag.webp" width="444" height="444" alt="" data-description="burgundy paper bag" data-foot="94" fetchpriority="high"></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="1" data-side="left" data-slot="B" aria-label="Show Paper Cups, red takeaway cup" aria-pressed="false">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:94%"><img src="assets/hero-products/red-paper-cup.webp" width="640" height="640" alt="" data-description="red takeaway cup" data-foot="94" decoding="async"></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="2" data-side="left" data-slot="A" aria-label="Show Custom Carton Boxes, Ozza pizza carton" aria-pressed="false">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:85%"><img src="assets/hero-products/ozza-carton.webp" width="640" height="640" alt="" data-description="Ozza pizza carton" data-foot="85" decoding="async"><img src="assets/hero-products/closed-mailer.webp" width="444" height="444" alt="" data-description="closed mailer box" data-foot="87" decoding="async" hidden></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="3" data-side="left" data-slot="E" aria-label="Show Food Packaging Solutions, kraft sandwich cartons" aria-pressed="false">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:73%"><img src="assets/hero-products/kraft-sandwich-cartons.webp" width="640" height="640" alt="" data-description="kraft sandwich cartons" data-foot="73" decoding="async"></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="4" data-side="left" data-slot="D" aria-label="Show Creative Signage Solutions, channel letter B" aria-pressed="false">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:94%"><img src="assets/hero-products/channel-letter-b.webp" width="640" height="640" alt="" data-description="channel letter B" data-foot="94" decoding="async"></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="0" data-side="right" data-slot="C" aria-label="Show Paper Bags, ribbon-handle paper bag" aria-pressed="true">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:89%"><img src="assets/hero-products/ribbon-handle-bag.webp" width="640" height="640" alt="" data-description="ribbon-handle paper bag" data-foot="89" fetchpriority="high"></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="1" data-side="right" data-slot="B" aria-label="Show Paper Cups, printed paper cup" aria-pressed="false">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:93%"><img src="assets/hero-products/printed-cup.webp" width="443" height="444" alt="" data-description="printed paper cup" data-foot="93" decoding="async"></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="2" data-side="right" data-slot="A" aria-label="Show Custom Carton Boxes, orange presentation carton" aria-pressed="false">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:92%"><img src="assets/hero-products/orange-carton.webp" width="640" height="640" alt="" data-description="orange presentation carton" data-foot="92" decoding="async"></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="3" data-side="right" data-slot="E" aria-label="Show Food Packaging Solutions, Poke House takeaway bowl" aria-pressed="false">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:77%"><img src="assets/hero-products/poke-house-bowl.webp" width="640" height="640" alt="" data-description="Poke House takeaway bowl" data-foot="77" decoding="async"></span></span>
+        </button>
+        <button class="print-hero-product" type="button" disabled data-product="4" data-side="right" data-slot="D" aria-label="Show Creative Signage Solutions, soft-serve sign" aria-pressed="false">
+          <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:94%"><img src="assets/hero-products/soft-serve-sign.webp" width="640" height="640" alt="" data-description="soft-serve sign" data-foot="94" decoding="async"><img src="assets/hero-products/blade-sign.webp" width="443" height="443" alt="" data-description="blade sign" data-foot="90" decoding="async" hidden></span></span>
+        </button>
       </div>
     </section>
 

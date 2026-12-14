@@ -1,16 +1,3 @@
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-paused) .manifesto-line > * {
-    animation: proof-headline .64s cubic-bezier(.18,.82,.2,1) .26s backwards,
-               ink-type .78s cubic-bezier(.35,0,.18,1) .35s backwards;
-  }
-  html:not(.motion-paused) .manifesto-serif > em { animation-delay: .34s, .42s; }
-}
-@keyframes ink-type {
-  0%, 24% { text-shadow: -.17em .035em #00a8bb, .16em -.035em #da2869; }
-  76% { text-shadow: .022em 0 #00a8bb, -.022em 0 #da2869; }
-  100% { text-shadow: 0 0 transparent, 0 0 transparent; }
-}
-
 .stats-grid [data-count] { position: relative; font-variant-numeric: tabular-nums; }
 .stats-grid .rolling { color: transparent; }
 .number-reels { position: absolute; inset: 0; display: flex; align-items: center; color: #222124; }
