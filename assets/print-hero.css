@@ -1,3 +1,24 @@
+@font-face {
+  font-family: 'Faculty Glyphic';
+  src: url('./faculty-glyphic-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Ephesis;
+  src: url('./ephesis-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Outfit;
+  src: url('./outfit-semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+
 .print-hero {
   --wheel-base: 360px;
   --wheel-size: min(100vw, 205svh);
@@ -47,8 +68,8 @@
   pointer-events: none;
 }
 .print-hero-title {
-  font: 700 clamp(2.3rem, 5.35vw, 6.75rem)/.96 var(--font-display);
-  letter-spacing: -.04em;
+  font: 400 clamp(2.3rem, 5.15vw, 6.75rem)/.96 'Faculty Glyphic', Georgia, serif;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 .print-hero-title span { display: block; }
@@ -64,9 +85,7 @@
   margin-top: clamp(9px, 1.05vw, 16px);
   padding-inline: var(--label-pad);
   isolation: isolate;
-  overflow: clip;
-  font: 700 clamp(1.5rem, 4.15vw, 5rem)/1.16 var(--font-display);
-  letter-spacing: -.035em;
+  font: 400 clamp(2rem, 4.15vw, 5rem)/1.16 Ephesis, 'Brush Script MT', cursive;
 }
 .print-hero-label-surface {
   position: absolute;
@@ -79,46 +98,49 @@
   grid-area: 1 / 1;
   align-self: center;
   width: max-content;
-  max-width: 100%;
+  /* Keep the script's flourishes inside the reveal mask. */
+  padding: .12em .16em .24em;
+  margin-block: -.12em -.24em;
   visibility: hidden;
-  text-wrap: balance;
+  white-space: nowrap;
+}
+.print-hero-name[data-revealing] {
+  mask-image: linear-gradient(90deg, #000 42%, transparent 58%);
+  mask-size: 250% 100%;
+  mask-repeat: no-repeat;
 }
 .print-hero-name[data-current] { visibility: visible; }
-.print-hero-name:nth-of-type(n+4) { font-size: .69em; line-height: 1.681; }
 .print-hero:not([data-enhanced]) .print-hero-name:not([data-current]) { display: none; }
 .print-hero-description {
   margin-top: clamp(13px, 1.7vw, 27px);
   color: var(--hero-paper);
-  font: 550 clamp(.875rem, 1.2vw, 1.1875rem)/1.4 'DM Sans', Arial, sans-serif;
+  font: 600 clamp(.875rem, 1.2vw, 1.1875rem)/1.4 Outfit, Arial, sans-serif;
+  letter-spacing: normal;
   text-wrap: pretty;
 }
 .print-hero-actions {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  gap: 8px;
   max-width: 100%;
   margin-top: clamp(14px, 1.6vw, 28px);
   pointer-events: auto;
 }
-.print-hero-link, .print-hero-pause {
+.print-hero-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   min-height: 44px;
+  padding: 8px 15px;
   border-radius: 100vw;
   background: var(--hero-charcoal);
   color: #fff;
+  font-size: .875rem;
+  font-weight: 650;
   touch-action: manipulation;
 }
-.print-hero-link { grid-column: 2; gap: 10px; padding: 8px 15px; font-size: .875rem; font-weight: 650; }
-.print-hero-pause { grid-column: 3; width: 44px; }
-.print-hero-link svg, .print-hero-pause svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.45; }
-.print-hero-link svg { width: 16px; height: 16px; }
-.print-hero-pause svg { width: 19px; height: 19px; }
-.print-hero-pause[hidden], .print-hero-pause .print-hero-icon-play, .print-hero-pause[data-paused] .print-hero-icon-pause { display: none; }
-.print-hero-pause[data-paused] .print-hero-icon-play { display: block; }
-.print-hero-link:is(:hover, :focus-visible), .print-hero-pause:is(:hover, :focus-visible) { background: var(--hero-charcoal-hover); }
+.print-hero-link svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.45; }
+.print-hero-link:is(:hover, :focus-visible) { background: var(--hero-charcoal-hover); }
 .print-hero :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 .print-hero-products { z-index: 1; }
@@ -180,17 +202,15 @@ html[data-hero-preparing] .print-hero :is(.print-hero-glow, .print-hero-grid, .p
   .print-hero-title {
     grid-row: 1;
     max-width: calc(100% - 24px);
-    font-size: clamp(2.5rem, 12vw, 3.5rem);
+    font-size: clamp(2rem, 11.4vw, 3.5rem);
   }
   .print-hero-label {
     grid-row: 2;
     z-index: 2;
     margin-top: 0;
     max-width: calc(100% - 24px);
-    font-size: clamp(1.375rem, 5.5vw, 1.625rem);
+    font-size: clamp(1.8rem, 7.35vw, 2.25rem);
   }
-  .print-hero-name { white-space: nowrap; }
-  .print-hero-name:nth-of-type(n+4) { font-size: .89em; line-height: 1.3; }
   .print-hero-products {
     --wheel-size: min(100cqw, calc((8cqh - 3px) / .095));
     position: relative;
@@ -218,21 +238,4 @@ html[data-hero-preparing] .print-hero :is(.print-hero-glow, .print-hero-grid, .p
   }
   .print-hero-description br { display: none; }
   .print-hero-actions { grid-row: 5; margin-top: 0; }
-  .print-hero-pause {
-    position: relative;
-    isolation: isolate;
-    background: transparent;
-  }
-  .print-hero-pause::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 6px;
-    border: 1px solid #ffffff70;
-    border-radius: 50%;
-    background: var(--hero-charcoal);
-  }
-  .print-hero-pause:is(:hover, :focus-visible) { background: transparent; }
-  .print-hero-pause:is(:hover, :focus-visible)::before { background: var(--hero-charcoal-hover); }
-  .print-hero-pause svg { width: 15px; height: 15px; }
 }

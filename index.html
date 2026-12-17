@@ -11,6 +11,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" as="image" href="assets/hero-products/burgundy-bag.webp">
   <link rel="preload" as="image" href="assets/hero-products/ribbon-handle-bag.webp">
+  <link rel="preload" as="font" href="assets/faculty-glyphic-regular.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="font" href="assets/ephesis-regular.ttf" type="font/ttf" crossorigin>
   <script>
     if (location.protocol !== 'file:') {
       const font = document.createElement('link');
@@ -75,21 +77,18 @@
       <div class="print-hero-glow" aria-hidden="true"></div>
       <div class="print-hero-copy">
         <h1 id="print-hero-title" class="print-hero-title"><span>We Make Brands</span> <span>Stand Out</span></h1>
+        <span class="sr-only">Paper Bags, Paper Cups, Carton Boxes, Food Boxes and Signage Works.</span>
         <div id="print-hero-name" class="print-hero-label" aria-hidden="true">
           <span class="print-hero-label-surface"></span>
           <span class="print-hero-name" data-current>Paper Bags</span>
           <span class="print-hero-name">Paper Cups</span>
-          <span class="print-hero-name">Custom Carton Boxes</span>
-          <span class="print-hero-name">Food Packaging Solutions</span>
-          <span class="print-hero-name">Creative Signage Solutions</span>
+          <span class="print-hero-name">Carton Boxes</span>
+          <span class="print-hero-name">Food Boxes</span>
+          <span class="print-hero-name">Signage Works</span>
         </div>
-        <p class="print-hero-description">Custom printing, sustainable packaging,<br> signage and complete branding solutions.</p>
+        <h2 class="print-hero-description">Custom printing, sustainable packaging,<br> signage and complete branding solutions.</h2>
         <div class="print-hero-actions">
           <a class="print-hero-link" href="#projects">Explore our work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <button class="print-hero-pause" type="button" aria-label="Pause product highlights" aria-controls="print-hero-name print-hero-products" hidden>
-            <svg class="print-hero-icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>
-            <svg class="print-hero-icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>
-          </button>
         </div>
       </div>
       <div id="print-hero-products" class="print-hero-products" aria-label="Product highlights" role="group">
@@ -99,13 +98,13 @@
         <button class="print-hero-product" type="button" disabled data-product="1" data-side="left" data-slot="B" aria-label="Show Paper Cups, red takeaway cup" aria-pressed="false">
           <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:94%"><img src="assets/hero-products/red-paper-cup.webp" width="640" height="640" alt="" data-description="red takeaway cup" data-foot="94" decoding="async"></span></span>
         </button>
-        <button class="print-hero-product" type="button" disabled data-product="2" data-side="left" data-slot="A" aria-label="Show Custom Carton Boxes, Ozza pizza carton" aria-pressed="false">
+        <button class="print-hero-product" type="button" disabled data-product="2" data-side="left" data-slot="A" aria-label="Show Carton Boxes, Ozza pizza carton" aria-pressed="false">
           <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:85%"><img src="assets/hero-products/ozza-carton.webp" width="640" height="640" alt="" data-description="Ozza pizza carton" data-foot="85" decoding="async"><img src="assets/hero-products/closed-mailer.webp" width="444" height="444" alt="" data-description="closed mailer box" data-foot="87" decoding="async" hidden></span></span>
         </button>
-        <button class="print-hero-product" type="button" disabled data-product="3" data-side="left" data-slot="E" aria-label="Show Food Packaging Solutions, kraft sandwich cartons" aria-pressed="false">
+        <button class="print-hero-product" type="button" disabled data-product="3" data-side="left" data-slot="E" aria-label="Show Food Boxes, kraft sandwich cartons" aria-pressed="false">
           <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:73%"><img src="assets/hero-products/kraft-sandwich-cartons.webp" width="640" height="640" alt="" data-description="kraft sandwich cartons" data-foot="73" decoding="async"></span></span>
         </button>
-        <button class="print-hero-product" type="button" disabled data-product="4" data-side="left" data-slot="D" aria-label="Show Creative Signage Solutions, channel letter B" aria-pressed="false">
+        <button class="print-hero-product" type="button" disabled data-product="4" data-side="left" data-slot="D" aria-label="Show Signage Works, channel letter B" aria-pressed="false">
           <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:94%"><img src="assets/hero-products/channel-letter-b.webp" width="640" height="640" alt="" data-description="channel letter B" data-foot="94" decoding="async"></span></span>
         </button>
         <button class="print-hero-product" type="button" disabled data-product="0" data-side="right" data-slot="C" aria-label="Show Paper Bags, ribbon-handle paper bag" aria-pressed="true">
@@ -114,13 +113,13 @@
         <button class="print-hero-product" type="button" disabled data-product="1" data-side="right" data-slot="B" aria-label="Show Paper Cups, printed paper cup" aria-pressed="false">
           <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:93%"><img src="assets/hero-products/printed-cup.webp" width="443" height="444" alt="" data-description="printed paper cup" data-foot="93" decoding="async"></span></span>
         </button>
-        <button class="print-hero-product" type="button" disabled data-product="2" data-side="right" data-slot="A" aria-label="Show Custom Carton Boxes, orange presentation carton" aria-pressed="false">
+        <button class="print-hero-product" type="button" disabled data-product="2" data-side="right" data-slot="A" aria-label="Show Carton Boxes, orange presentation carton" aria-pressed="false">
           <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:92%"><img src="assets/hero-products/orange-carton.webp" width="640" height="640" alt="" data-description="orange presentation carton" data-foot="92" decoding="async"></span></span>
         </button>
-        <button class="print-hero-product" type="button" disabled data-product="3" data-side="right" data-slot="E" aria-label="Show Food Packaging Solutions, Poke House takeaway bowl" aria-pressed="false">
+        <button class="print-hero-product" type="button" disabled data-product="3" data-side="right" data-slot="E" aria-label="Show Food Boxes, Poke House takeaway bowl" aria-pressed="false">
           <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:77%"><img src="assets/hero-products/poke-house-bowl.webp" width="640" height="640" alt="" data-description="Poke House takeaway bowl" data-foot="77" decoding="async"></span></span>
         </button>
-        <button class="print-hero-product" type="button" disabled data-product="4" data-side="right" data-slot="D" aria-label="Show Creative Signage Solutions, soft-serve sign" aria-pressed="false">
+        <button class="print-hero-product" type="button" disabled data-product="4" data-side="right" data-slot="D" aria-label="Show Signage Works, soft-serve sign" aria-pressed="false">
           <span class="print-hero-parallax"><span class="print-hero-float" style="--foot:94%"><img src="assets/hero-products/soft-serve-sign.webp" width="640" height="640" alt="" data-description="soft-serve sign" data-foot="94" decoding="async"><img src="assets/hero-products/blade-sign.webp" width="443" height="443" alt="" data-description="blade sign" data-foot="90" decoding="async" hidden></span></span>
         </button>
       </div>
@@ -225,7 +224,23 @@
         </ui-combobox-content>
       </ui-combobox><label>Quantity<input name="quantity" type="number" min="1" max="10000000" placeholder="e.g. 1,000"></label><label>Required date<input type="date" name="date"></label><label class="full-width">Additional requirements<textarea name="requirements" rows="3" placeholder="Colors, materials, or anything else we should know…" maxlength="2000"></textarea></label></div><button class="button button-brand w-full" type="submit">Request a quote <span aria-hidden="true">↗</span></button><p class="form-note">Review and send your request on WhatsApp.</p><noscript><p>Please enable JavaScript to prepare your request, or call <a href="tel:+97477317416">+974 7731 7416</a>.</p></noscript></form></div></section>
 
-    <section id="contact" class="contact-section"><div class="wrap"><div class="contact-top"><div><h2>Let’s make<br>something perfect.</h2></div></div><div class="contact-details"><div><span>FIND US</span><a href="https://www.google.com/maps/search/?api=1&query=Industrial+Area+Qatar" target="_blank" rel="noopener noreferrer">Industrial Area, Qatar ↗</a></div><div><span>WRITE TO US</span><a href="mailto:info@perfectmediqa.com">info@perfectmediqa.com ↗</a></div><div><span>CALL US</span><a href="tel:+97477317416">+974 7731 7416 ↗</a></div><div><span>DROP BY</span><p>Sat – Thu · 8:00 AM – 6:00 PM</p></div></div></div></section>
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-top">
+          <div>
+            <p class="eyebrow">Great things begin with a conversation.</p>
+            <h2 id="contact-title">Let’s make<br><em>something perfect.</em> <span class="contact-headline-arrow" aria-hidden="true">↗</span></h2>
+          </div>
+          <a href="https://wa.me/97477317416" target="_blank" rel="noopener noreferrer" class="contact-circle">Say hello<br> on WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="contact-details">
+          <div><span>FIND US</span><a href="https://www.google.com/maps/search/?api=1&query=Industrial+Area+Qatar" target="_blank" rel="noopener noreferrer">Industrial Area, Qatar <span aria-hidden="true">↗</span></a></div>
+          <div><span>WRITE TO US</span><a href="mailto:info@perfectmediqa.com">info@<wbr>perfectmediqa.com <span aria-hidden="true">↗</span></a></div>
+          <div><span>CALL US</span><a href="tel:+97477317416">+974 7731 7416 <span aria-hidden="true">↗</span></a></div>
+          <div><span>DROP BY</span><p>Sat – Thu · 8:00 AM – 6:00 PM</p></div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer bg-ink text-cream"><div class="wrap"><div class="footer-top"><div><a href="#home" class="wordmark brand-link" aria-label="Perfect Media Qatar home"><img class="brand-logo" src="assets/perfect-media.svg" width="112" height="59" alt="Perfect Media Qatar"></a><p>Complete printing, packaging and branding solutions.<br>Personalize your branding on paper cups, bags,<br>signage, and more.</p></div><div><h3>EXPLORE</h3><a href="#home">Home</a><a href="#about">About us</a><a href="#products">Our products</a><a href="#projects">Our projects</a><a href="#contact">Contact</a></div><div><h3>OUR EXPERTISE</h3><a href="#service-signage">Signage Solutions</a><a href="#service-offset-printing">Offset Printing Services</a><a href="#service-paper-bags">Paper Bag Services</a><a href="#service-corrugated">Custom Corrugated Products</a><a href="#service-paper-products">Paper Products</a></div><div><h3>FOLLOW ALONG</h3><a href="https://instagram.com/perfectmedia.qa" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://facebook.com/perfectmediaqa" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://perfectmediaqa.com/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://wa.me/97477317416" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Perfect Media Qatar. All rights reserved.</span></div></div></footer>
   <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close dialog" type="button">×</button><div id="dialog-content"></div></dialog>

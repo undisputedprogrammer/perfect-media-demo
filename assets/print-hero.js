@@ -19,7 +19,6 @@
   const finePointer = matchMedia('(pointer: fine)');
   const narrow = matchMedia('(width < 768px) and (orientation: portrait)');
   const select = gsap.utils.selector(hero);
-  const [pause] = select('.print-hero-pause');
   const [label] = select('.print-hero-label');
   const [labelSurface] = select('.print-hero-label-surface');
   const names = select('.print-hero-name');
@@ -28,13 +27,6 @@
   function showTitle(index) {
     hero.dataset.product = String(index);
     names.forEach((name, i) => name.toggleAttribute('data-current', i === index));
-  }
-
-  function showPause(paused, controls) {
-    pause.hidden = false;
-    pause.toggleAttribute('data-paused', paused);
-    pause.setAttribute('aria-label', paused ? 'Resume product highlights' : 'Pause product highlights');
-    pause.setAttribute('aria-controls', `print-hero-name ${controls}`);
   }
 
   function preload(images) {
@@ -52,7 +44,7 @@
     const stepSeconds = .8;
     const stepTime = seconds => seconds * stepSeconds / 1.2;
     const midpoint = stepSeconds / 2;
-    const openingText = select('.print-hero-title span, .print-hero-label, .print-hero-description, .print-hero-link, .print-hero-pause');
+    const openingText = select('.print-hero-title span, .print-hero-label, .print-hero-description, .print-hero-link');
     const products = select('.print-hero-product').map(element => ({
       element,
       index: Number(element.dataset.product),
@@ -66,9 +58,7 @@
     const motionOK = () => hasPaths && !reduced.matches;
     let geometry;
     let visible = false;
-    let paused = false;
     let ready = false;
-    let manual = false;
     let active = 0;
     let requested;
     let opening;
@@ -160,7 +150,8 @@
         gsap.set(product.element, { ...position(product), xPercent: -50, yPercent: -50, autoAlpha: 1 });
         product.element.dataset.slot = slotNames[product.slot];
       });
-      gsap.set(names, { yPercent: 0, autoAlpha: 0 });
+      names.forEach(name => name.removeAttribute('data-revealing'));
+      gsap.set(names, { xPercent: 0, autoAlpha: 0, clearProps: 'maskPosition' });
       gsap.set(names[active], { autoAlpha: 1 });
       gsap.set(labelSurface, { scaleX: titleWidth(active) });
       showName(active);
@@ -169,12 +160,12 @@
     const clock = gsap.delayedCall(cadence, () => rotate()).pause();
     const onscreen = () => visible && !document.hidden;
     function sync() {
-      const playing = onscreen() && !paused;
+      const playing = onscreen();
       const ambient = playing && ready && motionOK();
       hero.toggleAttribute('data-running', ambient);
-      clock.paused(!playing || !ready);
+      clock.paused(!playing || !ready || reduced.matches);
       opening?.paused(!playing);
-      step?.paused(!onscreen() || (paused && !manual));
+      step?.paused(!playing);
       floating?.paused(!ambient);
       if (!ambient) stopParallax();
     }
@@ -185,12 +176,11 @@
     }
 
     function processRequest() {
-      if (!ready || step || !onscreen() || (paused && !manual)) return;
+      if (!ready || step || !onscreen()) return;
       if (requested !== undefined && requested !== active) {
         rotate();
       } else {
         requested = undefined;
-        manual = false;
         sync();
       }
     }
@@ -248,15 +238,19 @@
             timeline.to(product.element, { scale: destination.scale, duration: stepSeconds, ease: wheelEase }, 0);
           }
         }));
-        timeline.to(names[active], { yPercent: -106, duration: stepTime(.23), ease: 'power2.in' }, stepTime(.37))
-          .set(names[active], { autoAlpha: 0 }, midpoint)
-          .call(showName, [next], midpoint)
-          .fromTo(names[next], { yPercent: 72, autoAlpha: 1 }, {
-            yPercent: 0, duration: stepTime(.24), ease: 'power3.out', immediateRender: false,
-          }, midpoint)
+        const revealAt = .22;
+        timeline.to(names[active], { xPercent: -3, autoAlpha: 0, duration: .3, ease: 'power2.out' }, 0)
+          .call(() => {
+            showName(next);
+            names[next].setAttribute('data-revealing', '');
+          }, [], revealAt)
+          .fromTo(names[next], { maskPosition: '100% 50%', autoAlpha: 0 }, {
+            maskPosition: '0% 50%', autoAlpha: 1, duration: stepSeconds - revealAt, ease: 'power2.out', immediateRender: false,
+          }, revealAt)
           .to(labelSurface, { scaleX: titleWidth(next), duration: stepTime(.52), ease: wheelEase }, stepTime(.35));
       }
       restartClock();
+      if (reduced.matches) timeline.progress(1);
     }
 
     function finishOpening() {
@@ -345,19 +339,10 @@
     }
 
     function connect() {
-      showPause(paused, 'print-hero-products');
-      pause.addEventListener('click', () => {
-        paused = !paused;
-        manual = false;
-        showPause(paused, 'print-hero-products');
-        sync();
-        if (!paused) processRequest();
-      });
       hero.addEventListener('click', event => {
         const product = event.target.closest('.print-hero-product');
         if (!product) return;
         requested = Number(product.dataset.product);
-        manual = true;
         sync();
         processRequest();
       });
@@ -377,7 +362,7 @@
         sync();
       });
       hero.addEventListener('pointermove', event => {
-        if (geometry.mobile || !ready || paused || !onscreen() || !motionOK() || !finePointer.matches || event.pointerType !== 'mouse') return;
+        if (geometry.mobile || !ready || !onscreen() || !motionOK() || !finePointer.matches || event.pointerType !== 'mouse') return;
         aimX(((event.clientX - geometry.left) / geometry.width - .5) * 9);
         aimY(((event.clientY + scrollY - geometry.documentTop) / geometry.height - .5) * 7);
       }, { passive: true });
