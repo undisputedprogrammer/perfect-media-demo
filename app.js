@@ -429,18 +429,11 @@ matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matche
 const header = document.querySelector('#header');
 const homeSection = document.querySelector('#home');
 
-let floatingNavObserver;
-function observeFloatingNav() {
-  const barBottom = parseFloat(getComputedStyle(header).getPropertyValue('--floating-nav-bottom'));
-  floatingNavObserver?.disconnect();
-  floatingNavObserver = new IntersectionObserver(([entry]) => {
-    header.toggleAttribute('data-over-hero', entry.boundingClientRect.bottom > barBottom);
-  }, { rootMargin: `-${barBottom}px 0px 0px 0px` });
-  floatingNavObserver.observe(homeSection);
-}
-
-observeFloatingNav();
-matchMedia('(width < 768px)').addEventListener('change', observeFloatingNav);
+const headerHeight = parseFloat(getComputedStyle(header).getPropertyValue('--nav-height'));
+const headerObserver = new IntersectionObserver(([entry]) => {
+  header.toggleAttribute('data-over-hero', entry.boundingClientRect.bottom > headerHeight);
+}, { rootMargin: `-${headerHeight}px 0px 0px 0px` });
+headerObserver.observe(homeSection);
 
 const navLinks = [...header.querySelectorAll('nav a')];
 const navSections = [...document.querySelectorAll('main > section[id]')]
