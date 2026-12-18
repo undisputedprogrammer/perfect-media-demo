@@ -1,0 +1,443 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner:
+    - generic [ref=e3]:
+      - link "Perfect Media Qatar home" [ref=e4] [cursor=pointer]:
+        - /url: "#home"
+      - navigation "Main navigation" [ref=e5]:
+        - link "Home" [ref=e6] [cursor=pointer]:
+          - /url: "#home"
+        - link "About" [ref=e7] [cursor=pointer]:
+          - /url: "#about"
+        - link "Services" [ref=e8] [cursor=pointer]:
+          - /url: "#services"
+        - link "Products" [ref=e9] [cursor=pointer]:
+          - /url: "#products"
+        - link "Projects" [ref=e10] [cursor=pointer]:
+          - /url: "#projects"
+        - link "Contact" [ref=e11] [cursor=pointer]:
+          - /url: "#contact"
+      - link "Let’s talk" [ref=e13] [cursor=pointer]:
+        - /url: "#quote"
+        - text: Let’s talk
+        - generic [aria-hidden] [ref=e14]: ↗
+  - main [ref=e15]:
+    - region "We Make Brands Stand Out" [ref=e16]:
+      - generic [ref=e18]:
+        - heading "We Make Brands Stand Out" [level=1] [ref=e19]:
+          - generic [ref=e20]: We Make Brands
+          - generic [ref=e21]: Stand Out
+        - generic [ref=e22]: Paper Bags, Paper Cups, Carton Boxes, Food Boxes and Signage Works.
+        - generic [aria-hidden] [ref=e23]:
+          - generic [ref=e24]: Paper Bags
+          - generic [ref=e25]: Paper Cups
+          - generic [ref=e26]: Carton Boxes
+          - generic [ref=e27]: Food Boxes
+          - generic [ref=e28]: Signage Works
+      - heading "Custom printing, sustainable packaging, signage and complete branding solutions." [level=2] [ref=e29]
+    - region "Perfect Media at a glance" [ref=e30]:
+      - generic [ref=e31]:
+        - paragraph [ref=e32]:
+          - generic [ref=e33]: Big ideas.
+          - generic [ref=e35]: Perfectly delivered.
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - term [ref=e39]:
+              - generic [ref=e40]: Years in Qatar
+            - definition [ref=e41]:
+              - generic [ref=e42]:
+                - text: "10"
+                - generic [ref=e43]: +
+          - generic [ref=e44]:
+            - term [ref=e45]:
+              - generic [ref=e46]: Projects delivered
+            - definition [ref=e47]:
+              - generic [ref=e48]:
+                - text: "500"
+                - generic [ref=e49]: +
+          - generic [ref=e50]:
+            - term [ref=e51]:
+              - generic [ref=e52]: Eco-friendly focus
+            - definition [ref=e53]:
+              - generic [ref=e54]:
+                - text: "100"
+                - generic [ref=e55]: "%"
+    - region "Our services" [ref=e56]:
+      - generic [ref=e57]:
+        - heading "Our services" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - article [ref=e61]:
+            - link "Request a quote for Signage Solutions" [ref=e62] [cursor=pointer]:
+              - /url: "#quote"
+              - heading "Signage Solutions" [level=3] [ref=e63]
+          - article [ref=e64]:
+            - link "Request a quote for Offset Printing Services" [ref=e65] [cursor=pointer]:
+              - /url: "#quote"
+              - heading "Offset Printing Services" [level=3] [ref=e66]
+          - article [ref=e67]:
+            - link "Request a quote for Paper Bag Services" [ref=e68] [cursor=pointer]:
+              - /url: "#quote"
+              - heading "Paper Bag Services" [level=3] [ref=e69]
+          - article [ref=e70]:
+            - link "Request a quote for Custom Corrugated Products" [ref=e71] [cursor=pointer]:
+              - /url: "#quote"
+              - heading "Custom Corrugated Products" [level=3] [ref=e72]
+          - article [ref=e73]:
+            - link "Request a quote for Paper Products" [ref=e74] [cursor=pointer]:
+              - /url: "#quote"
+              - heading "Paper Products" [level=3] [ref=e75]
+    - generic [ref=e77]:
+      - heading "Everyday essentials. Extraordinary possibilities." [level=2] [ref=e79]: Everyday essentials.Extraordinary possibilities.
+      - group "Filter products" [ref=e80]:
+        - button "All" [pressed] [ref=e81] [cursor=pointer]
+        - button "Paper Bags" [ref=e82] [cursor=pointer]
+        - button "Food Board & Corrugated Boxes" [ref=e83] [cursor=pointer]
+        - button "Sandwich Paper" [ref=e84] [cursor=pointer]
+        - button "Offset Printing" [ref=e85] [cursor=pointer]
+        - button "Sticker Printing" [ref=e86] [cursor=pointer]
+        - button "Paper Cup" [ref=e87] [cursor=pointer]
+        - button "Plastic Bags" [ref=e88] [cursor=pointer]
+        - button "Signage Solutions" [ref=e89] [cursor=pointer]
+        - button "Paper Pouch" [ref=e90] [cursor=pointer]
+      - generic [ref=e91]:
+        - button "Previous product" [disabled]: ←
+        - region "Product cards" [ref=e92]:
+          - article [ref=e93]:
+            - button "Customize Branded Paper Bags" [ref=e94] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e96]: ↗
+              - generic [ref=e97]:
+                - heading "Branded Paper Bags" [level=3] [ref=e98]
+                - paragraph [ref=e99]: Custom paper bags for retail, takeaway and branded events.
+                - generic [ref=e100]:
+                  - generic [ref=e101]: Small
+                  - generic [ref=e102]: Medium
+                  - generic [ref=e103]: Large
+          - article [ref=e104]:
+            - button "Customize Custom Paper Boxes" [ref=e105] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e107]: ↗
+              - generic [ref=e108]:
+                - heading "Custom Paper Boxes" [level=3] [ref=e109]
+                - paragraph [ref=e110]: Printed food board and corrugated boxes for food, retail and gifts.
+                - generic [ref=e111]:
+                  - generic [ref=e112]: Food Box
+                  - generic [ref=e113]: Gift Box
+                  - generic [ref=e114]: Retail Box
+          - article [ref=e115]:
+            - button "Customize Printed Sandwich Paper" [ref=e116] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e118]: ↗
+              - generic [ref=e119]:
+                - heading "Printed Sandwich Paper" [level=3] [ref=e120]
+                - paragraph [ref=e121]: Custom-printed wrapping paper for sandwiches, burgers and takeaway food.
+          - article [ref=e122]:
+            - button "Customize Offset Printing" [ref=e123] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e125]: ↗
+              - generic [ref=e126]:
+                - heading "Offset Printing" [level=3] [ref=e127]
+                - paragraph [ref=e128]: Printed menus, placemats, brochures and other business materials.
+                - generic [ref=e129]:
+                  - generic [ref=e130]: Menus
+                  - generic [ref=e131]: Placemats
+                  - generic [ref=e132]: Brochures
+                  - generic [ref=e133]: Business Cards
+          - article [ref=e134]:
+            - button "Customize Custom Stickers & Labels" [ref=e135] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e137]: ↗
+              - generic [ref=e138]:
+                - heading "Custom Stickers & Labels" [level=3] [ref=e139]
+                - paragraph [ref=e140]: Custom stickers and labels for products, packaging and promotions.
+                - generic [ref=e141]:
+                  - generic [ref=e142]: Die-Cut
+                  - generic [ref=e143]: Roll
+                  - generic [ref=e144]: Sheet
+                  - generic [ref=e145]: Vinyl
+          - article [ref=e146]:
+            - button "Customize Custom Paper Cups" [ref=e147] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e149]: ↗
+              - generic [ref=e150]:
+                - heading "Custom Paper Cups" [level=3] [ref=e151]
+                - paragraph [ref=e152]: Custom-printed paper cups for cafés, takeaway drinks and events.
+                - generic [ref=e153]:
+                  - generic [ref=e154]: 4oz
+                  - generic [ref=e155]: 8oz
+                  - generic [ref=e156]: 12oz
+                  - generic [ref=e157]: 16oz
+          - article [ref=e158]:
+            - button "Customize Printed Plastic Bags" [ref=e159] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e161]: ↗
+              - generic [ref=e162]:
+                - heading "Printed Plastic Bags" [level=3] [ref=e163]
+                - paragraph [ref=e164]: Custom-printed carrier bags for retail and takeaway.
+          - article [ref=e165]:
+            - button "Customize Signage Solutions" [ref=e166] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e168]: ↗
+              - generic [ref=e169]:
+                - heading "Signage Solutions" [level=3] [ref=e170]
+                - paragraph [ref=e171]: Indoor, outdoor and illuminated signage for stores, events and displays.
+          - article [ref=e172]:
+            - button "Customize Printed Paper Pouches" [ref=e173] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e175]: ↗
+              - generic [ref=e176]:
+                - heading "Printed Paper Pouches" [level=3] [ref=e177]
+                - paragraph [ref=e178]: Printed paper pouches for food, retail and takeaway packaging.
+        - button "Next product" [ref=e179] [cursor=pointer]: →
+      - generic [ref=e180]:
+        - generic [ref=e181]: Made for your business. Customized to your vision.
+        - link "Need something bespoke? Let’s talk ↗" [ref=e182] [cursor=pointer]:
+          - /url: "#quote"
+    - generic [ref=e184]:
+      - generic [ref=e185]:
+        - heading "Our portfolio" [level=2] [ref=e186]
+        - paragraph [ref=e187]: Explore our work in packaging, signage, branding and print.
+      - group "Filter projects" [ref=e188]:
+        - button "All" [pressed] [ref=e189] [cursor=pointer]
+        - button "Paper Bags" [ref=e190] [cursor=pointer]
+        - button "Food Board & Corrugated Boxes" [ref=e191] [cursor=pointer]
+        - button "Sandwich Paper" [ref=e192] [cursor=pointer]
+        - button "Offset Printing" [ref=e193] [cursor=pointer]
+        - button "Sticker Printing" [ref=e194] [cursor=pointer]
+        - button "Paper Cup" [ref=e195] [cursor=pointer]
+        - button "Plastic Bags" [ref=e196] [cursor=pointer]
+        - button "Signage Solutions" [ref=e197] [cursor=pointer]
+        - button "Paper Pouch" [ref=e198] [cursor=pointer]
+      - generic [ref=e199]:
+        - article [ref=e200]:
+          - button "View OZZA Pizza Box project" [ref=e201] [cursor=pointer]:
+            - generic [ref=e202]:
+              - generic [ref=e203]: Food Board & Corrugated Boxes
+              - generic [aria-hidden] [ref=e204]: ↗
+              - heading "OZZA Pizza Box" [level=3] [ref=e206]
+        - article [ref=e207]:
+          - button "View Branded Shopping Bags project" [ref=e208] [cursor=pointer]:
+            - generic [ref=e209]:
+              - generic [ref=e210]: Paper Bags
+              - generic [aria-hidden] [ref=e211]: ↗
+              - heading "Branded Shopping Bags" [level=3] [ref=e213]
+        - article [ref=e214]:
+          - button "View Branded Paper Cups project" [ref=e215] [cursor=pointer]:
+            - generic [ref=e216]:
+              - generic [ref=e217]: Paper Cup
+              - generic [aria-hidden] [ref=e218]: ↗
+              - heading "Branded Paper Cups" [level=3] [ref=e220]
+        - article [ref=e221]:
+          - button "View Bodyzone Storefront project" [ref=e222] [cursor=pointer]:
+            - generic [ref=e223]:
+              - generic [ref=e224]: Signage Solutions
+              - generic [aria-hidden] [ref=e225]: ↗
+              - heading "Bodyzone Storefront" [level=3] [ref=e227]
+        - article [ref=e228]:
+          - button "View Printed Restaurant Menus project" [ref=e229] [cursor=pointer]:
+            - generic [ref=e230]:
+              - generic [ref=e231]: Offset Printing
+              - generic [aria-hidden] [ref=e232]: ↗
+              - heading "Printed Restaurant Menus" [level=3] [ref=e234]
+        - article [ref=e235]:
+          - button "View Printed Shawarma Wrap project" [ref=e236] [cursor=pointer]:
+            - generic [ref=e237]:
+              - generic [ref=e238]: Sandwich Paper
+              - generic [aria-hidden] [ref=e239]: ↗
+              - heading "Printed Shawarma Wrap" [level=3] [ref=e241]
+      - button "Explore all projects" [ref=e243] [cursor=pointer]:
+        - text: Explore all projects
+        - generic [aria-hidden] [ref=e244]: ↗
+    - region "Rooted in Qatar. Driven by possibility." [ref=e245]:
+      - generic [ref=e246]:
+        - generic [ref=e247]:
+          - heading "Rooted in Qatar. Driven by possibility." [level=2] [ref=e248]: Rooted in Qatar.Driven by possibility.
+          - generic [ref=e249]:
+            - heading "Qatar’s trusted printing & branding partner." [level=3] [ref=e250]
+            - paragraph [ref=e251]: At Perfect Media, we’re passionate about creating innovative, eco-friendly paper products that make a difference in people’s lives. With a rich history spanning 10+ years, we’ve established ourselves as a leading manufacturer of high-quality paper products in Qatar.
+        - generic [ref=e252]:
+          - generic [ref=e254]:
+            - img "Paper products and equipment on a print production floor" [ref=e256]
+            - paragraph [ref=e258]:
+              - strong [ref=e259]: 10+
+              - text: Years in Qatar
+          - generic [ref=e265]:
+            - group [ref=e266]:
+              - generic "Our mission" [ref=e267] [cursor=pointer]
+              - paragraph [ref=e270]: Our mission is to provide sustainable, cost-effective paper solutions that meet the evolving needs of our customers while minimizing our environmental footprint. We’re committed to delivering exceptional quality, reliability, and customer service.
+            - group [ref=e271]:
+              - generic "Sustainability" [ref=e272] [cursor=pointer]
+            - group [ref=e274]:
+              - generic "Customer focus" [ref=e275] [cursor=pointer]
+            - group [ref=e277]:
+              - generic "Innovation" [ref=e278] [cursor=pointer]
+            - group [ref=e280]:
+              - generic "Quality excellence" [ref=e281] [cursor=pointer]
+    - generic [ref=e284]:
+      - generic [ref=e285]:
+        - heading "From idea to delivery" [level=2] [ref=e286]
+        - paragraph [ref=e287]: A straightforward process designed for busy businesses.
+      - generic [ref=e288]:
+        - article [ref=e289]:
+          - heading "Tell us what you need" [level=3] [ref=e293]
+          - paragraph [ref=e294]: Share your product, quantity and design requirements — on WhatsApp or through the quote form.
+        - article [ref=e295]:
+          - heading "Get your quote" [level=3] [ref=e299]
+          - paragraph [ref=e300]: Our sales team reviews your requirements and sends you a clear quotation.
+        - article [ref=e301]:
+          - heading "Approve your design" [level=3] [ref=e305]
+          - paragraph [ref=e306]: Review and approve your custom design before anything goes to production.
+        - article [ref=e307]:
+          - heading "Production & delivery" [level=3] [ref=e313]
+          - paragraph [ref=e314]: We produce your order with quality checks and deliver it to your business in Qatar.
+      - link "Request a quote" [ref=e315] [cursor=pointer]:
+        - /url: "#quote"
+        - text: Request a quote
+        - generic [aria-hidden] [ref=e316]: ↗
+    - generic [ref=e318]:
+      - generic [ref=e319]:
+        - heading "A small obsession with getting it right." [level=2] [ref=e320]: A small obsessionwith getting it right.
+        - paragraph [ref=e321]: A trusted Qatar-based partner for your printing, packaging and branding needs.
+      - generic [ref=e322]:
+        - article [ref=e323]:
+          - generic [ref=e327]:
+            - heading "Qatar-based service" [level=3] [ref=e328]
+            - paragraph [ref=e329]: A local team serving businesses across Qatar with fast, on-the-ground support.
+        - article [ref=e330]:
+          - generic [ref=e334]:
+            - heading "Custom solutions" [level=3] [ref=e335]
+            - paragraph [ref=e336]: Every product is tailored to your brand — sizes, materials and designs made for you.
+        - article [ref=e337]:
+          - generic [ref=e340]:
+            - heading "Professional production" [level=3] [ref=e341]
+            - paragraph [ref=e342]: Modern printing and production processes for consistent, high-quality output.
+        - article [ref=e343]:
+          - generic [ref=e347]:
+            - heading "Quality-focused work" [level=3] [ref=e348]
+            - paragraph [ref=e349]: Careful quality control from design proof to final delivery, on every order.
+        - article [ref=e350]:
+          - generic [ref=e353]:
+            - heading "Business branding solutions" [level=3] [ref=e354]
+            - paragraph [ref=e355]: Complete branding under one roof — packaging, signage, print and vehicle branding.
+        - article [ref=e356]:
+          - generic [ref=e359]:
+            - heading "Customer-focused service" [level=3] [ref=e360]
+            - paragraph [ref=e361]: Personalized service and direct communication with our team at every step.
+    - generic [ref=e363]:
+      - generic [ref=e364]:
+        - heading [level=2] [ref=e365]:
+          - text: Tell us what you need.
+          - strong [ref=e366]: Get your quote.
+        - paragraph [ref=e367]: Share your printing, packaging or branding requirements with our sales team.
+        - list [ref=e368]:
+          - listitem [ref=e369]: ✓Quick response from our Qatar-based sales team
+          - listitem [ref=e370]: ✓Custom sizes, materials and quantities
+          - listitem [ref=e371]: ✓Follow-up on WhatsApp or by phone
+        - link "+974 7731 7416 ↗" [ref=e372] [cursor=pointer]:
+          - /url: tel:+97477317416
+          - text: +974 7731 7416
+          - generic [ref=e373]: ↗
+      - generic [ref=e374]:
+        - generic [ref=e375]:
+          - generic [ref=e376]:
+            - text: Full name (required)
+            - textbox "Full name (required)" [ref=e377]:
+              - /placeholder: Your name
+          - generic [ref=e378]:
+            - text: Company name
+            - textbox "Company name" [ref=e379]:
+              - /placeholder: Your business
+          - generic [ref=e380]:
+            - text: WhatsApp / phone (required)
+            - textbox "WhatsApp / phone (required)" [ref=e381]:
+              - /placeholder: "+974"
+          - generic [ref=e382]:
+            - text: Email
+            - textbox "Email" [ref=e383]:
+              - /placeholder: you@company.com
+          - generic [ref=e384]:
+            - generic [ref=e385]: Product / service (required)
+            - generic [ref=e386]:
+              - combobox "Product / service (required)" [ref=e388]
+              - button "Show products and services" [ref=e390] [cursor=pointer]
+          - generic [ref=e393]:
+            - text: Quantity
+            - spinbutton "Quantity" [ref=e394]
+          - generic [ref=e395]:
+            - text: Required date
+            - textbox "Required date" [ref=e396]
+          - generic [ref=e397]:
+            - text: Additional requirements
+            - textbox "Additional requirements" [ref=e398]:
+              - /placeholder: Colors, materials, or anything else we should know…
+        - button "Request a quote" [ref=e399] [cursor=pointer]:
+          - text: Request a quote
+          - generic [aria-hidden] [ref=e400]: ↗
+        - paragraph [ref=e401]: Review and send your request on WhatsApp.
+    - region "Let’s make something perfect." [ref=e402]:
+      - generic [ref=e403]:
+        - generic [ref=e404]:
+          - generic [ref=e405]:
+            - paragraph [ref=e406]: Great things begin with a conversation.
+            - heading [level=2] [ref=e407]:
+              - text: Let’s make
+              - emphasis [ref=e408]: something perfect.
+              - generic [aria-hidden] [ref=e409]: ↗
+          - link "Say hello on WhatsApp" [ref=e410] [cursor=pointer]:
+            - /url: https://wa.me/97477317416
+            - text: Say hello on WhatsApp
+            - generic [aria-hidden] [ref=e411]: ↗
+        - generic [ref=e412]:
+          - generic [ref=e413]:
+            - generic [ref=e414]: FIND US
+            - link "Industrial Area, Qatar" [ref=e415] [cursor=pointer]:
+              - /url: https://www.google.com/maps/search/?api=1&query=Industrial+Area+Qatar
+              - text: Industrial Area, Qatar ↗
+          - generic [ref=e416]:
+            - generic [ref=e417]: WRITE TO US
+            - link "info@perfectmediqa.com" [ref=e418] [cursor=pointer]:
+              - /url: mailto:info@perfectmediqa.com
+              - text: info@perfectmediqa.com ↗
+          - generic [ref=e419]:
+            - generic [ref=e420]: CALL US
+            - link "+974 7731 7416" [ref=e421] [cursor=pointer]:
+              - /url: tel:+97477317416
+              - text: +974 7731 7416 ↗
+          - generic [ref=e422]:
+            - generic [ref=e423]: DROP BY
+            - paragraph [ref=e424]: Sat – Thu · 8:00 AM – 6:00 PM
+  - contentinfo [ref=e425]:
+    - generic [ref=e426]:
+      - generic [ref=e427]:
+        - generic [ref=e428]:
+          - link "Perfect Media Qatar home" [ref=e429] [cursor=pointer]:
+            - /url: "#home"
+            - img "Perfect Media Qatar" [ref=e430]
+          - paragraph [ref=e431]: Complete printing, packaging and branding solutions.Personalize your branding on paper cups, bags,signage, and more.
+        - generic [ref=e432]:
+          - heading "EXPLORE" [level=3] [ref=e433]
+          - link "Home" [ref=e434] [cursor=pointer]:
+            - /url: "#home"
+          - link "About us" [ref=e435] [cursor=pointer]:
+            - /url: "#about"
+          - link "Our products" [ref=e436] [cursor=pointer]:
+            - /url: "#products"
+          - link "Our projects" [ref=e437] [cursor=pointer]:
+            - /url: "#projects"
+          - link "Contact" [ref=e438] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e439]:
+          - heading "OUR EXPERTISE" [level=3] [ref=e440]
+          - link "Signage Solutions" [ref=e441] [cursor=pointer]:
+            - /url: "#service-signage"
+          - link "Offset Printing Services" [ref=e442] [cursor=pointer]:
+            - /url: "#service-offset-printing"
+          - link "Paper Bag Services" [ref=e443] [cursor=pointer]:
+            - /url: "#service-paper-bags"
+          - link "Custom Corrugated Products" [ref=e444] [cursor=pointer]:
+            - /url: "#service-corrugated"
+          - link "Paper Products" [ref=e445] [cursor=pointer]:
+            - /url: "#service-paper-products"
+        - generic [ref=e446]:
+          - heading "FOLLOW ALONG" [level=3] [ref=e447]
+          - link "Instagram ↗" [ref=e448] [cursor=pointer]:
+            - /url: https://instagram.com/perfectmedia.qa
+          - link "Facebook ↗" [ref=e449] [cursor=pointer]:
+            - /url: https://facebook.com/perfectmediaqa
+          - link "Website ↗" [ref=e450] [cursor=pointer]:
+            - /url: https://perfectmediaqa.com/
+          - link "WhatsApp ↗" [ref=e451] [cursor=pointer]:
+            - /url: https://wa.me/97477317416
+      - generic [ref=e452]: © 2026 Perfect Media Qatar. All rights reserved.

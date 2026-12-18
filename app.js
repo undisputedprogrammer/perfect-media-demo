@@ -146,6 +146,237 @@ const projects = [...featured, ...categories.slice(1).flatMap(([category]) =>
 });
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function setupStudioPhotos(studio) {
+  if (!studio || !Element.prototype.animate || !CSS.supports('mix-blend-mode', 'plus-lighter')) return;
+
+  const values = studio.querySelector('.studio-values');
+  const photos = [...studio.querySelectorAll('.studio-photos img')];
+  const duration = parseFloat(getComputedStyle(studio).getPropertyValue('--studio-motion-duration'));
+  const selectedPhoto = () => {
+    const value = values.querySelector('details[open]')?.dataset.value ?? 'mission';
+    return photos.find(photo => photo.dataset.value === value);
+  };
+
+  let active = selectedPhoto();
+  let fades = [];
+  active.setAttribute('data-active', '');
+  studio.setAttribute('data-photo-motion', '');
+
+  values.addEventListener('toggle', async () => {
+    const next = selectedPhoto();
+    if (next === active) return;
+    try {
+      await next.decode();
+    } catch {
+      return;
+    }
+    if (next === active || next !== selectedPhoto()) return;
+
+    // Use the current blend so an interrupted fade keeps full image coverage.
+    const startOpacities = reducedMotion.matches ? [] : photos.map(photo => Number(getComputedStyle(photo).opacity));
+    fades.forEach(fade => fade.cancel());
+    active.removeAttribute('data-active');
+    active.setAttribute('aria-hidden', 'true');
+    next.setAttribute('data-active', '');
+    next.removeAttribute('aria-hidden');
+    active = next;
+
+    fades = startOpacities.flatMap((opacity, index) => {
+      const photo = photos[index];
+      const targetOpacity = Number(photo === active);
+      if (opacity === targetOpacity) return [];
+      return photo.animate([
+        { opacity, visibility: 'visible' },
+        { opacity: targetOpacity, visibility: 'visible' }
+      ], { duration, easing: 'ease-in-out', fill: 'backwards' });
+    });
+  }, true);
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) fades.forEach(fade => fade.cancel());
+  });
+}
+
+setupStudioPhotos(document.querySelector('.studio-work'));
+
+function setupStatsMotion(section) {
+  if (!section || !Element.prototype.animate) return;
+
+  const grid = section.querySelector('.stats-grid');
+  const redGrid = grid.cloneNode(true);
+  const fill = document.createElement('div');
+  fill.className = 'stats-fill';
+  fill.setAttribute('aria-hidden', 'true');
+  fill.append(redGrid);
+  section.append(fill);
+
+  const redCounts = [...redGrid.querySelectorAll('.stats-count')];
+  const counters = [...grid.querySelectorAll('.stats-count')].map((cell, index) => {
+    const number = cell.closest('.stats-number');
+    const accessibleValue = document.createElement('span');
+    accessibleValue.className = 'sr-only';
+    accessibleValue.textContent = number.textContent;
+    number.before(accessibleValue);
+    number.setAttribute('aria-hidden', 'true');
+    const total = Number(cell.textContent);
+    return { cells: [cell, redCounts[index]], total, shown: total, delay: index * 55 };
+  });
+  const countDuration = 820;
+  const totalDuration = counters.at(-1).delay + countDuration;
+  const waveSupported = CSS.supports('clip-path', 'path("M 0 0 H 1 V 1 Z")');
+  let frame = 0;
+  let fillLevel = 0;
+  let fillTarget = 0;
+  let fillVelocity = 0;
+  let fillWidth = 0;
+  let fillHeight = 0;
+  let lastFrame = null;
+  let needsMeasure = true;
+  let played = false;
+  let startTime = null;
+  let slides = [];
+
+  function setCount(counter, value) {
+    if (counter.shown === value) return;
+    counter.cells.forEach(cell => { cell.textContent = value; });
+    counter.shown = value;
+  }
+
+  function start(timestamp) {
+    played = true;
+    startTime = timestamp;
+    section.removeAttribute('data-stats-waiting');
+    slides = [...section.querySelectorAll('.stats-slogan .stats-line')].map((line, index) =>
+      line.animate([
+        { transform: 'translateX(var(--stats-slogan-slide))', opacity: 0 },
+        { transform: 'none', opacity: 1 }
+      ], {
+        delay: (index % 2) * 860,
+        duration: 790,
+        easing: 'cubic-bezier(.26,.45,.35,1)',
+        fill: 'backwards'
+      })
+    );
+  }
+
+  function paintFill() {
+    if (!waveSupported || fillLevel === 0 || fillLevel === 1) {
+      fill.style.clipPath = `inset(0 ${(1 - fillLevel) * 100}% 0 0)`;
+      return;
+    }
+
+    const edge = fillWidth * fillLevel;
+    const amplitude = Math.min(18, fillWidth * .038, edge * .55, (fillWidth - edge) * .55);
+    const sway = Math.sin(fillLevel * 6.4) * amplitude * .22;
+    const lean = Math.max(-.3, Math.min(.3, fillVelocity * 230)) * amplitude;
+    const top = edge - amplitude * .19 + sway - lean;
+    const crest = edge + amplitude * 1.15 + sway + lean;
+    const middle = edge + amplitude * .12 - sway * .33;
+    const trough = edge - amplitude * .9 - sway - lean;
+    const bottom = edge - amplitude * .26 + sway * .38 + lean;
+    fill.style.clipPath = `path("M 0 0 H ${top}
+      C ${crest} ${fillHeight * .12}, ${crest} ${fillHeight * .29}, ${middle} ${fillHeight * .47}
+      C ${trough} ${fillHeight * .65}, ${trough} ${fillHeight * .81}, ${bottom} ${fillHeight}
+      H 0 Z")`.replace(/\s+/g, ' ');
+  }
+
+  function advanceFill(elapsed) {
+    const offset = fillLevel - fillTarget;
+    if (Math.abs(offset) < .0007 && Math.abs(fillVelocity) < .000005) {
+      fillLevel = fillTarget;
+      fillVelocity = 0;
+      return;
+    }
+
+    // Critical damping carries momentum through a scroll reversal and settles without oscillation.
+    const response = 138;
+    const movement = fillVelocity + offset / response;
+    const decay = Math.exp(-elapsed / response);
+    const nextLevel = fillTarget + (offset + movement * elapsed) * decay;
+    fillLevel = Math.max(0, Math.min(1, nextLevel));
+    fillVelocity = fillLevel === nextLevel ? (fillVelocity - movement * elapsed / response) * decay : 0;
+  }
+
+  function draw(timestamp) {
+    frame = 0;
+    if (reducedMotion.matches) {
+      finishMotion();
+      return;
+    }
+
+    const measure = needsMeasure;
+    if (measure) {
+      const rect = section.getBoundingClientRect();
+      const travel = Math.max(260, Math.min(540, innerHeight * .52));
+      const progress = (innerHeight - rect.height * .2 - rect.top) / travel;
+      fillTarget = Math.max(0, Math.min(1, progress));
+      fillWidth = rect.width;
+      fillHeight = rect.height;
+      const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+      if (!played && visible >= rect.height * .6) start(timestamp);
+      needsMeasure = false;
+    }
+
+    if (measure || fillLevel !== fillTarget || fillVelocity !== 0) {
+      const elapsed = lastFrame === null ? 16 : Math.min(64, timestamp - lastFrame);
+      advanceFill(elapsed);
+      paintFill();
+    }
+
+    if (startTime !== null) {
+      const elapsed = timestamp - startTime;
+      counters.forEach(counter => {
+        const progress = Math.max(0, Math.min(1, (elapsed - counter.delay) / countDuration));
+        const eased = .45 * progress + .55 * progress ** 2 * (3 - 2 * progress);
+        setCount(counter, Math.floor(counter.total * eased));
+      });
+      if (elapsed >= totalDuration) startTime = null;
+    }
+
+    if (fillLevel !== fillTarget || fillVelocity !== 0 || startTime !== null) {
+      lastFrame = timestamp;
+      frame = requestAnimationFrame(draw);
+    } else lastFrame = null;
+  }
+
+  function update() {
+    needsMeasure = true;
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+
+  function finishMotion() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastFrame = null;
+    fillVelocity = 0;
+    startTime = null;
+    slides.forEach(animation => animation.cancel());
+    slides = [];
+    section.removeAttribute('data-stats-waiting');
+    counters.forEach(counter => setCount(counter, counter.total));
+  }
+
+  function syncMotion() {
+    if (reducedMotion.matches) {
+      finishMotion();
+      return;
+    }
+    if (!played) {
+      section.setAttribute('data-stats-waiting', '');
+      counters.forEach(counter => setCount(counter, 0));
+    }
+    update();
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('pageshow', update);
+  reducedMotion.addEventListener('change', syncMotion);
+  syncMotion();
+}
+setupStatsMotion(document.querySelector('.stats-strip'));
+
 const scrollBehavior = () => reducedMotion.matches ? 'instant' : 'smooth';
 const escapeHtml = value => value.replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
 const chevron = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>';
